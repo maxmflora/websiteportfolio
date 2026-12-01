@@ -16,6 +16,15 @@
   font-display: swap;
 }
 
+/* Intro line: Liberation Serif (Red Hat, GPLv2 + font exception; see /fonts/liberation-serif-LICENSE.txt) */
+@font-face {
+  font-family: 'Liberation Serif';
+  src: url('/fonts/liberation-serif-regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ------------------------------------------------------------------
    Tokens
    ------------------------------------------------------------------ */
@@ -28,6 +37,7 @@
   --accent: #fff;
 
   --font-display: 'JHC Rasbora', Georgia, serif;
+  --font-intro: 'Liberation Serif', 'Times New Roman', serif;
   --font-sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
 
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
@@ -132,19 +142,6 @@ button {
   font-size: clamp(20px, 2vw, 24px);
   letter-spacing: -0.01em;
 }
-.wordmark__divider {
-  width: 1px;
-  height: 1.1em;
-  background: var(--text);
-  opacity: 0.45;
-}
-.wordmark__role {
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  color: var(--text-dim);
-}
-.wordmark:hover .wordmark__role { color: var(--text); }
 
 /* ------------------------------------------------------------------
    Nav

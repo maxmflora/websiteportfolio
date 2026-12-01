@@ -8,8 +8,9 @@ const first = home.clips[0];
 ---
 <Base bodyClass="is-home">
   <link slot="head" rel="preload" as="image" href={first.poster} fetchpriority="high" />
+  <link slot="head" rel="preload" href="/fonts/liberation-serif-regular.ttf" as="font" type="font/ttf" crossorigin />
   <main id="main">
-    <h1 class="visually-hidden">{home.header.name}, {home.header.role}</h1>
+    <h1 class="visually-hidden">{home.header.wordmark}</h1>
     <Stage />
   </main>
   <SiteNav class="home-nav" />

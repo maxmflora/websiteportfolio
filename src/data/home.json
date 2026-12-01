@@ -8,8 +8,10 @@
 
   "header": {
     "name": "Max Flora",
-    "role": "Creative Producer"
+    "wordmark": "Max Flora, Creative"
   },
+
+  "intro": "Max Flora (he/him) is a content producer and writer based in Los Angeles.",
 
   "stage": {
     "autoAdvance": false,
