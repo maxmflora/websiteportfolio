@@ -39,6 +39,6 @@ still banjo.jpg           1000x1250 "Max + Banjo" 0x3b3a2a 0x0f0e0a
 
 # Open Graph card
 ffmpeg -y -loglevel error -f lavfi -i "color=c=black:s=1200x630:d=1" -frames:v 1 \
-  -vf "drawtext=fontfile=${FONT_SERIF}:text='Max Flora':fontcolor=0xf1ece4:fontsize=96:x=90:y=230,\
-drawtext=fontfile=${FONT_SANS}:text='CREATIVE PRODUCER':fontcolor=0xd9733b:fontsize=34:x=96:y=360" -q:v 3 public/og-image.jpg
+  -vf "drawtext=fontfile=${FONT_SERIF}:text='Max Flora':fontcolor=white:fontsize=96:x=90:y=230,\
+drawtext=fontfile=${FONT_SANS}:text='CREATIVE PRODUCER':fontcolor=0x9a9a9a:fontsize=34:x=96:y=360" -q:v 3 public/og-image.jpg
 echo "✓ og-image.jpg"

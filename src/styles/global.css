@@ -22,10 +22,10 @@
 :root {
   --bg: #000;            /* solid black */
   --bg-raised: #0d0d0d;
-  --text: #f1ece4;        /* off-white */
-  --text-dim: #a59d92;
-  --line: rgb(241 236 228 / 0.18);
-  --accent: #d9733b;      /* paprika / dried chili */
+  --text: #fff;
+  --text-dim: #9a9a9a;
+  --line: rgb(255 255 255 / 0.18);
+  --accent: #fff;
 
   --font-display: 'JHC Rasbora', Georgia, serif;
   --font-sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
