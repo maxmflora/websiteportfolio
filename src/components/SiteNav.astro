@@ -1,0 +1,15 @@
+---
+import home from '../data/home.json';
+interface Props { class?: string }
+const { class: className = '' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<nav class:list={['site-nav', className]} aria-label="Main">
+  <ul>
+    {home.nav.map((item) => (
+      <li>
+        <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
