@@ -38,7 +38,7 @@ Each clip needs five files in its own folder:
 public/media/og-spice-arizona/
   full.mp4       the clip that plays big in the center (H.264, with audio)
   full.webm      same, VP9 (smaller; browsers pick whichever they support)
-  preview.mp4    8–15 s silent loop for the thumbnail rail (~480px wide)
+  preview.mp4    silent loop for the thumbnail rail (~480px wide, whole clip by default)
   preview.webm   same, VP9
   poster.jpg     still frame shown before anything loads
 ```
@@ -46,10 +46,10 @@ public/media/og-spice-arizona/
 You don't have to make these by hand. With `ffmpeg` installed, one command builds all five from your master file:
 
 ```bash
-npm run encode -- path/to/arizona_master.mov og-spice-arizona 42 10
+npm run encode -- path/to/arizona_master.mov og-spice-arizona
 ```
 
-The arguments are: source file, folder name (slug), where the preview loop starts (in seconds), and how long it runs. The poster is grabbed from the preview start point, so pick a moment that looks good frozen.
+The arguments are: source file, folder name (slug), and optionally where the preview loop starts (in seconds) and how long it runs. Leave those off and the thumbnail loops the whole clip. The poster is grabbed from the preview start point; to grab it elsewhere, put `POSTER_AT=3` (seconds) in front of the command.
 
 The four slugs are:
 
