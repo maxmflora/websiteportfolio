@@ -21,7 +21,6 @@
     {
       "id": "og-spice-arizona",
       "title": "OG Spice Guy",
-      "subtitle": "Arizona: loading the chilis",
       "full": { "mp4": "/media/og-spice-arizona/full.mp4", "webm": "/media/og-spice-arizona/full.webm" },
       "preview": { "mp4": "/media/og-spice-arizona/preview.mp4", "webm": "/media/og-spice-arizona/preview.webm" },
       "poster": "/media/og-spice-arizona/poster.jpg"
@@ -29,15 +28,13 @@
     {
       "id": "talk-with-turek-comedian",
       "title": "Talk with Turek",
-      "subtitle": "The comedian episode",
       "full": { "mp4": "/media/talk-with-turek-comedian/full.mp4", "webm": "/media/talk-with-turek-comedian/full.webm" },
       "preview": { "mp4": "/media/talk-with-turek-comedian/preview.mp4", "webm": "/media/talk-with-turek-comedian/preview.webm" },
       "poster": "/media/talk-with-turek-comedian/poster.jpg"
     },
     {
       "id": "einsteins-suite-trailer",
-      "title": "Einstein's Suite",
-      "subtitle": "Trailer, edited by Max",
+      "title": "Einstein Suite",
       "full": { "mp4": "/media/einsteins-suite-trailer/full.mp4", "webm": "/media/einsteins-suite-trailer/full.webm" },
       "preview": { "mp4": "/media/einsteins-suite-trailer/preview.mp4", "webm": "/media/einsteins-suite-trailer/preview.webm" },
       "poster": "/media/einsteins-suite-trailer/poster.jpg"
@@ -45,33 +42,13 @@
     {
       "id": "og-spice-emmy",
       "title": "OG Spice Guy",
-      "subtitle": "On Max's Emmy",
       "full": { "mp4": "/media/og-spice-emmy/full.mp4", "webm": "/media/og-spice-emmy/full.webm" },
       "preview": { "mp4": "/media/og-spice-emmy/preview.mp4", "webm": "/media/og-spice-emmy/preview.webm" },
       "poster": "/media/og-spice-emmy/poster.jpg"
     }
   ],
 
-  "stills": [
-    {
-      "id": "mojo-man",
-      "image": "/media/mojo-man-poster.jpg",
-      "alt": "Mojo Man film poster",
-      "label": "Mojo Man",
-      "href": "/personal-projects",
-      "width": 900,
-      "height": 1166
-    },
-    {
-      "id": "banjo",
-      "image": "/media/banjo.jpg",
-      "alt": "Max Flora playing the banjo",
-      "label": "About Max",
-      "href": "/about",
-      "width": 900,
-      "height": 1200
-    }
-  ],
+  "stills": [],
 
   "nav": [
     { "label": "Branded Content", "href": "/branded-content" },

@@ -20,7 +20,7 @@ const [featured, ...rest] = clips;
   <div class="feature">
     <div class="feature__frame" data-feature-mount>
       {[featured].map((clip) => (
-        <div class="clip is-featured" data-clip={clip.id} data-title={clip.title} data-subtitle={clip.subtitle}
+        <div class="clip is-featured" data-clip={clip.id} data-title={clip.title}
              data-full-mp4={clip.full.mp4} data-full-webm={clip.full.webm}>
           <video class="clip__preview" muted loop playsinline preload="none" poster={clip.poster} aria-hidden="true" tabindex="-1">
             <source src={clip.preview.webm} type="video/webm" />
@@ -30,8 +30,8 @@ const [featured, ...rest] = clips;
             <source src={clip.full.webm} type="video/webm" />
             <source src={clip.full.mp4} type="video/mp4" />
           </video>
-          <button class="clip__select" type="button" hidden aria-label={`Watch ${clip.title}: ${clip.subtitle}`}>
-            <span class="clip__label"><span class="clip__label-title">{clip.title}</span><span class="clip__label-sub">{clip.subtitle}</span></span>
+          <button class="clip__select" type="button" hidden aria-label={`Watch ${clip.title}`}>
+            <span class="clip__label"><span class="clip__label-title">{clip.title}</span></span>
           </button>
         </div>
       ))}
@@ -40,7 +40,6 @@ const [featured, ...rest] = clips;
     <div class="feature__bar">
       <p class="feature__caption" data-caption aria-live="polite">
         <span class="feature__title" data-caption-title>{featured.title}</span>
-        <span class="feature__subtitle" data-caption-subtitle>{featured.subtitle}</span>
       </p>
       <div class="feature__controls">
         <button class="ctrl" type="button" data-play data-paused="false" aria-label="Pause video">
@@ -60,21 +59,21 @@ const [featured, ...rest] = clips;
     <ul class="rail__clips" role="list">
       {rest.map((clip) => (
         <li class="rail__slot">
-          <div class="clip" data-clip={clip.id} data-title={clip.title} data-subtitle={clip.subtitle}
+          <div class="clip" data-clip={clip.id} data-title={clip.title}
                data-full-mp4={clip.full.mp4} data-full-webm={clip.full.webm}>
             <video class="clip__preview" muted loop playsinline preload="none" poster={clip.poster} aria-hidden="true" tabindex="-1">
               <source src={clip.preview.webm} type="video/webm" />
               <source src={clip.preview.mp4} type="video/mp4" />
             </video>
-            <button class="clip__select" type="button" aria-label={`Watch ${clip.title}: ${clip.subtitle}`}>
-              <span class="clip__label"><span class="clip__label-title">{clip.title}</span><span class="clip__label-sub">{clip.subtitle}</span></span>
+            <button class="clip__select" type="button" aria-label={`Watch ${clip.title}`}>
+              <span class="clip__label"><span class="clip__label-title">{clip.title}</span></span>
             </button>
           </div>
         </li>
       ))}
     </ul>
 
-    <ul class="rail__stills" role="list">
+    {stills.length > 0 && <ul class="rail__stills" role="list">
       {stills.map((still) => (
         <li>
           <a class="still" href={still.href}>
@@ -83,7 +82,7 @@ const [featured, ...rest] = clips;
           </a>
         </li>
       ))}
-    </ul>
+    </ul>}
   </aside>
 </section>
 
@@ -129,12 +128,6 @@ const [featured, ...rest] = clips;
     font-family: var(--font-display);
     font-weight: 800;
     font-size: 19px;
-  }
-  .feature__subtitle {
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-dim);
   }
 
   .feature__controls { display: flex; gap: 6px; flex-shrink: 0; }
@@ -211,8 +204,6 @@ const [featured, ...rest] = clips;
     text-transform: none;
     color: var(--text);
   }
-
-  @media (max-width: 899px) { .clip__label-sub { display: none; } }
 
   /* While a clip is in flight it sits in a fixed overlay above everything */
   .stage-flight {

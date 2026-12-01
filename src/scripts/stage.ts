@@ -19,7 +19,6 @@ export function initStage(): void {
   const mount = stage.querySelector<HTMLElement>('[data-feature-mount]')!;
   const caption = stage.querySelector<HTMLElement>('[data-caption]')!;
   const captionTitle = stage.querySelector<HTMLElement>('[data-caption-title]')!;
-  const captionSubtitle = stage.querySelector<HTMLElement>('[data-caption-subtitle]')!;
   const playBtn = stage.querySelector<HTMLButtonElement>('[data-play]')!;
   const muteBtn = stage.querySelector<HTMLButtonElement>('[data-mute]')!;
   const muteText = stage.querySelector<HTMLElement>('[data-mute-text]')!;
@@ -154,7 +153,6 @@ export function initStage(): void {
   function setCaption(clip: HTMLElement): void {
     const apply = () => {
       captionTitle.textContent = clip.dataset.title ?? '';
-      captionSubtitle.textContent = clip.dataset.subtitle ?? '';
       caption.classList.remove('is-changing');
     };
     if (reducedMotion.matches) return apply();
