@@ -1,15 +1,33 @@
 /* ------------------------------------------------------------------
+   Display face: JHC Rasbora (self-hosted, Latin subset in /public/fonts)
+   ------------------------------------------------------------------ */
+@font-face {
+  font-family: 'JHC Rasbora';
+  src: url('/fonts/jhc-rasbora-extrabold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JHC Rasbora';
+  src: url('/fonts/jhc-rasbora-regularitalic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------
    Tokens
    ------------------------------------------------------------------ */
 :root {
-  --bg: #0f0e0d;          /* near-black, a touch warm */
-  --bg-raised: #191715;
+  --bg: #000;            /* solid black */
+  --bg-raised: #0d0d0d;
   --text: #f1ece4;        /* off-white */
   --text-dim: #a59d92;
   --line: rgb(241 236 228 / 0.18);
   --accent: #d9733b;      /* paprika / dried chili */
 
-  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-display: 'JHC Rasbora', Georgia, serif;
   --font-sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
 
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
@@ -97,7 +115,7 @@ button {
   align-items: center;
   pointer-events: none;
   /* soft scrim so the name reads over footage */
-  background: linear-gradient(to bottom, rgb(15 14 13 / 0.85), rgb(15 14 13 / 0));
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0));
 }
 
 .wordmark {
@@ -110,9 +128,8 @@ button {
 }
 .wordmark__name {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: clamp(20px, 2vw, 24px);
-  font-variation-settings: 'opsz' 72;
   letter-spacing: -0.01em;
 }
 .wordmark__divider {
@@ -208,11 +225,10 @@ button {
 .stub__title {
   margin: 0 0 16px;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 800;
   font-size: clamp(40px, 7vw, 88px);
   line-height: 1;
   letter-spacing: -0.02em;
-  font-variation-settings: 'opsz' 144;
 }
 .stub__text { margin: 0; color: var(--text-dim); }
 .stub__text a { color: var(--text); text-underline-offset: 4px; }
