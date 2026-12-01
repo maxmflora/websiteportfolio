@@ -40,11 +40,11 @@
       "poster": "/media/einsteins-suite-trailer/poster.jpg"
     },
     {
-      "id": "og-spice-emmy",
-      "title": "OG Spice Guy",
-      "full": { "mp4": "/media/og-spice-emmy/full.mp4", "webm": "/media/og-spice-emmy/full.webm" },
-      "preview": { "mp4": "/media/og-spice-emmy/preview.mp4", "webm": "/media/og-spice-emmy/preview.webm" },
-      "poster": "/media/og-spice-emmy/poster.jpg"
+      "id": "the-matinee",
+      "title": "The Matinee",
+      "full": { "mp4": "/media/the-matinee/full.mp4", "webm": "/media/the-matinee/full.webm" },
+      "preview": { "mp4": "/media/the-matinee/preview.mp4", "webm": "/media/the-matinee/preview.webm" },
+      "poster": "/media/the-matinee/poster.jpg"
     }
   ],
 

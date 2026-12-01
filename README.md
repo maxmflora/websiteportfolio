@@ -55,10 +55,10 @@ The four slugs are:
 
 1. `og-spice-arizona`: OG Spice Guy, Arizona episode, loading chilis (plays first)
 2. `talk-with-turek-comedian`: Talk with Turek, comedian episode
-3. `einsteins-suite-trailer`: Einstein's Suite trailer
-4. `og-spice-emmy`: OG Spice Guy on Max's Emmy
+3. `einsteins-suite-trailer`: Einstein Suite trailer
+4. `the-matinee`: The Matinee
 
-**Changing order or titles:** reorder or edit the `clips` array in `home.json`. The first clip in the list is the one that autoplays on load. `title` and `subtitle` show under the featured video and on thumbnail hover.
+**Changing order or titles:** reorder or edit the `clips` array in `home.json`. The first clip in the list is the one that autoplays on load. `title` shows under the featured video and on thumbnail hover.
 
 **Adding a clip:** add a new folder and a new entry in `clips`. The rail takes three thumbnails comfortably on a laptop screen. More than that and it will want a redesign.
 

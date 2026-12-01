@@ -32,8 +32,8 @@ drawtext=fontfile=${FONT_SERIF}:text='${title}':fontcolor=white@0.92:fontsize=64
 
 clip og-spice-arizona         "OG Spice Guy - Arizona"   0x7a2a12 0x1a0d08
 clip talk-with-turek-comedian "Talk with Turek"          0x2b3550 0x0e0f16
-clip einsteins-suite-trailer  "Einstein\\'s Suite"       0x3d2f52 0x110d18
-clip og-spice-emmy            "OG Spice Guy - Emmy"      0x8a6420 0x1a140a
+clip einsteins-suite-trailer  "Einstein Suite"          0x3d2f52 0x110d18
+clip the-matinee              "The Matinee"              0x8a6420 0x1a140a
 still mojo-man-poster.jpg 1000x1500 "Mojo Man"   0x5a1d1d 0x120808
 still banjo.jpg           1000x1250 "Max + Banjo" 0x3b3a2a 0x0f0e0a
 
