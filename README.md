@@ -103,6 +103,20 @@ To regenerate the placeholder media (for example, after deleting it by accident)
 - `client` can be `null` to show the title only.
 - `fullVideo` is either a YouTube video (`"type": "youtube"`, the video ID from the URL, and optional `start` / `end` in seconds) or a self-hosted file (`{ "type": "file", "mp4": "/media/…/full.mp4", "webm": "/media/…/full.webm", "poster": "/media/…/poster.jpg" }`). While `id` is `PLACEHOLDER`, the page shows a "Video coming soon" box.
 
+**Writing a project page:** give the entry a `body` list. Its blocks render top to bottom under the title. Set `fullVideo` to `null` to skip the big video under the title (or keep a real one to show it there). Block types:
+
+| Block | Example |
+| --- | --- |
+| Opening line, large type | `{ "type": "lede", "text": "…" }` |
+| Paragraphs | `{ "type": "text", "paragraphs": ["…", "…"] }` |
+| Section heading | `{ "type": "heading", "text": "On the Road" }` |
+| Images side by side (put files in `public/media/branded-content/<slug>/`) | `{ "type": "images", "items": [{ "src": "/media/…jpg", "alt": "…", "width": 858, "height": 482 }] }` |
+| YouTube clip (times in seconds) | `{ "type": "youtube", "id": "BBDHvMHeijs", "start": 0, "end": 34, "title": "Episode title" }` |
+| TikTok | `{ "type": "tiktok", "id": "7715133649926098189", "url": "https://www.tiktok.com/@…/video/…" }` |
+| Row of links | `{ "type": "links", "label": "Watch and listen", "items": [{ "label": "Spotify", "href": "https://…" }] }` |
+
+Images: `width` and `height` are the file's real pixel size. Side-by-side images are scaled to the same height. `description` is used for search results and link previews on pages that have a `body`.
+
 **Regenerating the hover previews:** run `npm run previews` after changing any project page. It starts the site in the background, screenshots the top of each project page at 1440×900 with the header and nav hidden (that's what `?preview=1` on a URL does), and saves 960×600 JPEGs to `public/previews/`. It also runs automatically before every `npm run build`. Commit the updated images. If Playwright's browser isn't installed (for example on Vercel or Netlify's build machines), the script says so and keeps the committed images, so the build still works.
 
 ---

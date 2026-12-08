@@ -4,8 +4,131 @@
     "title": "OG Spice Guy",
     "client": "High Quality Organics",
     "previewImage": "/previews/og-spice-guy-high-quality-organics.jpg",
-    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
-    "description": "Placeholder"
+    "fullVideo": null,
+    "description": "High Quality Organics never had a marketing department. So we launched the OG Spice Guy Podcast.",
+    "body": [
+      {
+        "type": "lede",
+        "text": "High Quality Organics never had a marketing department."
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "While the largest organic spice distributor in the country, they’re also a B2B business, and so they didn’t need to reach a large swath of consumers.",
+          "VP Jonathan Raju wanted to try an innovative marketing strategy. He just wanted to reach industry professionals and sell Jonathan as a knowledgeable voice and familiar face.",
+          "So we launched the OG Spice Guy Podcast."
+        ]
+      },
+      {
+        "type": "images",
+        "items": [
+          {
+            "src": "/media/branded-content/og-spice-guy-high-quality-organics/og-spice-guy-logo.jpg",
+            "alt": "OG Spice Guy podcast logo, powered by High Quality Organics",
+            "width": 858,
+            "height": 482
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "Since the pilot, I’ve worked with the creative director and executive producer on scripts, on-set assistance, and post-production oversight. I’ve taken on the role of producer over the 2 years. I develop, coordinate, and launch three episodes a month.",
+          "Over 2 years, we reached 350 subscribers on YouTube and 38.8K likes on TikTok. As you can imagine, our comment section is full of arguments and ‘well actually.’",
+          "I wrote this recent viral TikTok."
+        ]
+      },
+      {
+        "type": "tiktok",
+        "id": "7715133649926098189",
+        "url": "https://www.tiktok.com/@ogspiceguy/video/7715133649926098189",
+        "title": "OG Spice Guy TikTok"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "Most importantly, HQO has higher sales than ever before, and Jonathan Raju is recognized at spice industry events around the country.",
+          "In 2027, HQO is increasing their marketing budget once again!"
+        ]
+      },
+      {
+        "type": "youtube",
+        "id": "BBDHvMHeijs",
+        "start": 0,
+        "end": 34,
+        "title": "The Truth Behind the World’s Most Misunderstood Ingredient"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "His audience might be ordering spices for a living, but you’d be surprised how much they don’t know. They’re making a blend for their popcorn with paprika, but they’ve never thought about where paprika comes from.",
+          "Each month, we release a full deep dive on a specific spice. We explain what the plant looks like, how it’s farmed, and how you could best use it for cooking.",
+          "I really leaned into this for the bay leaf episode, as you can see in the trailer above. For these episodes, I write the scripts, determine questions for the interview portion, and then in the edit I make the selects for the trailer."
+        ]
+      },
+      {
+        "type": "youtube",
+        "id": "iE895hpjIKo",
+        "start": 229,
+        "end": 252,
+        "title": "El Niño Is Coming: How the Weather Will Impact Spices | Spice Market Update"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "The spice industry is dependent on external conditions, like weather and geopolitics. HQO wants to keep their buyers in the loop, aware of rising prices, and give advice for how to plan ahead.",
+          "The market update is a 5ish minute video we release every month on any timely news. It requires a lot of research."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "On the Road"
+      },
+      {
+        "type": "youtube",
+        "id": "QDS32Q1u9c0",
+        "start": 487,
+        "end": 513,
+        "title": "Can New Mexico Replace China for Organic Bell Peppers? (ft Seco Spice)"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "We took OG Spice Guy on the road in the summer of 2026. Co-hosts Rob and Jonathan went to New Mexico to see the first batch of organic bell peppers harvested in the US.",
+          "I was given the footage and had to fit it in our typical podcast format. There was shaky footage, little explanation, no voice-over, and unusable audio.",
+          "I worked with our editor to piece together an assembly, and then we went to the podcast studio and had them discuss the key moments and explain what the viewers should know about the processing of chilis. Then the editor and I pieced it all together for this unprecedented episode, including finding music and other things we never typically do, all in our usual two-week turnaround!"
+        ]
+      },
+      {
+        "type": "youtube",
+        "id": "QDS32Q1u9c0",
+        "start": 673,
+        "end": 702,
+        "title": "Can New Mexico Replace China for Organic Bell Peppers? (ft Seco Spice)"
+      },
+      {
+        "type": "links",
+        "label": "Watch and listen",
+        "items": [
+          {
+            "label": "YouTube",
+            "href": "https://www.youtube.com/@OGSpiceGuy"
+          },
+          {
+            "label": "Spotify",
+            "href": "https://open.spotify.com/show/3g0Uyfi7yi1hsvE6SSYadx"
+          },
+          {
+            "label": "Apple Podcasts",
+            "href": "https://podcasts.apple.com/us/podcast/og-spice-guy/id1797360436"
+          },
+          {
+            "label": "iHeartRadio",
+            "href": "https://www.iheart.com/podcast/269-og-spice-guy-351416655/"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "talk-with-turek-the-turek-clinic",

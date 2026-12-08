@@ -65,9 +65,11 @@ try {
   for (const { slug } of projects) {
     const file = path.join(outDir, `${slug}.jpg`);
     try {
-      const res = await page.goto(`${base}/branded-content/${slug}?preview=1`, { waitUntil: 'networkidle' });
+      // Not 'networkidle': embedded players (YouTube, TikTok) can keep the network busy indefinitely.
+      const res = await page.goto(`${base}/branded-content/${slug}?preview=1`, { waitUntil: 'load' });
       if (!res || !res.ok()) throw new Error(`HTTP ${res?.status()}`);
       await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(2500); // let any embed above the fold draw its thumbnail
       await page.screenshot({ path: file, type: 'jpeg', quality: 72 });
       const { size } = await stat(file);
       const kb = Math.round(size / 1024);
