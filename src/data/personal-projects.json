@@ -83,7 +83,13 @@
     "body": [
       {
         "type": "lede",
-        "text": "Looking for the next Backrooms or Obsession? In a world when YouTube creators are defining the future of the film industry, why not look next to the future of reality television: The Matinee."
+        "text": "Looking for the next Backrooms or Obsession?"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "In a world when YouTube creators are defining the future of the film industry, why not look next to the future of reality television: The Matinee."
+        ]
       },
       {
         "type": "youtube",
