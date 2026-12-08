@@ -182,8 +182,43 @@
     "title": "Tech Transfer",
     "client": "California Institute of Technology",
     "previewImage": "/previews/tech-transfer-caltech.jpg",
-    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
-    "description": "Placeholder"
+    "fullVideo": null,
+    "description": "Tech Transfer: a mini-documentary series for Caltech on how inventions go from the lab to changing the way we live.",
+    "body": [
+      {
+        "type": "lede",
+        "text": "“What is the journey a new technology takes to go from invention to changing the way we live? And more importantly, how do we make sure we don’t miss the next one?”"
+      },
+      {
+        "type": "youtube",
+        "id": "LqSLD4LBEIU",
+        "start": 0,
+        "end": 64,
+        "title": "This Tiny Chip CHANGED EVERYTHING!"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "The Office of Technology Transfer and Commercial Partnerships is the office at any university responsible for guiding a new invention through the patenting process and the creation of a startup company.",
+          "I helped produce this video series for Caltech, highlighting their accomplishments while also demonstrating the importance of publicly funding research at universities."
+        ]
+      },
+      {
+        "type": "youtube",
+        "id": "LqSLD4LBEIU",
+        "start": 579,
+        "end": 611,
+        "title": "This Tiny Chip CHANGED EVERYTHING!"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "These mini-documentaries may live on YouTube, but they’re at the production level of Netflix. Produced by Caltech and Galaxy Media, they tell the story of technology that was discovered at Caltech and went on to define the world of today. Only one is available to the public at the moment, and it tells the story of the camera-on-a-chip.",
+          "I work on the script, creative development, identify b-roll, and coordinate shooting the interviews. Vitally, I’m the one who pitched the key to the whole story: what does it mean to live in a world full of cameras?",
+          "Three more episodes are in post-production."
+        ]
+      }
+    ]
   },
   {
     "slug": "the-einstein-suite-caltech",
