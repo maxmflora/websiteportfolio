@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "og-spice-guy-high-quality-organics",
+    "title": "OG Spice Guy",
+    "client": "High Quality Organics",
+    "previewImage": "/previews/og-spice-guy-high-quality-organics.jpg",
+    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
+    "description": "Placeholder"
+  },
+  {
+    "slug": "talk-with-turek-the-turek-clinic",
+    "title": "Talk with Turek",
+    "client": "The Turek Clinic",
+    "previewImage": "/previews/talk-with-turek-the-turek-clinic.jpg",
+    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
+    "description": "Placeholder"
+  },
+  {
+    "slug": "tech-transfer-caltech",
+    "title": "Tech Transfer",
+    "client": "California Institute of Technology",
+    "previewImage": "/previews/tech-transfer-caltech.jpg",
+    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
+    "description": "Placeholder"
+  },
+  {
+    "slug": "the-einstein-suite-caltech",
+    "title": "The Einstein Suite",
+    "client": "California Institute of Technology",
+    "previewImage": "/previews/the-einstein-suite-caltech.jpg",
+    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
+    "description": "Placeholder"
+  },
+  {
+    "slug": "citizen-kate",
+    "title": "Citizen Kate",
+    "client": null,
+    "previewImage": "/previews/citizen-kate.jpg",
+    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
+    "description": "Placeholder"
+  },
+  {
+    "slug": "pareto-labs",
+    "title": "Pareto Labs",
+    "client": null,
+    "previewImage": "/previews/pareto-labs.jpg",
+    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
+    "description": "Placeholder"
+  }
+]

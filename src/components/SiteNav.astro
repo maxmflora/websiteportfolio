@@ -8,7 +8,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <ul>
     {home.nav.map((item) => (
       <li>
-        <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+        <a href={item.href} aria-current={path === item.href || path.startsWith(`${item.href}/`) ? 'page' : undefined}>{item.label}</a>
       </li>
     ))}
   </ul>

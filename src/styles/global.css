@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   Display face: JHC Rasbora (self-hosted, Latin subset in /public/fonts)
+   Header wordmark: JHC Rasbora (self-hosted, Latin subset in /public/fonts)
    ------------------------------------------------------------------ */
 @font-face {
   font-family: 'JHC Rasbora';
@@ -16,11 +16,18 @@
   font-display: swap;
 }
 
-/* Intro line: Liberation Serif (Red Hat, GPLv2 + font exception; see /fonts/liberation-serif-LICENSE.txt) */
+/* Site text: Liberation Serif (Red Hat, GPLv2 + font exception; see /fonts/liberation-serif-LICENSE.txt) */
 @font-face {
   font-family: 'Liberation Serif';
   src: url('/fonts/liberation-serif-regular.ttf') format('truetype');
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Liberation Serif';
+  src: url('/fonts/liberation-serif-bold.ttf') format('truetype');
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -36,9 +43,8 @@
   --line: rgb(255 255 255 / 0.18);
   --accent: #fff;
 
-  --font-display: 'JHC Rasbora', Georgia, serif;
-  --font-intro: 'Liberation Serif', 'Times New Roman', serif;
-  --font-sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'JHC Rasbora', Georgia, serif;   /* header wordmark only */
+  --font-serif: 'Liberation Serif', 'Times New Roman', serif;   /* everything else */
 
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
   --gutter: clamp(16px, 3vw, 40px);
@@ -62,7 +68,7 @@ body {
   min-height: 100svh;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -166,7 +172,6 @@ button {
   display: inline-block;
   padding: 10px clamp(14px, 2vw, 28px);
   font-size: 12px;
-  font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   text-decoration: none;
@@ -202,6 +207,26 @@ button {
   .site-nav a::after { left: 35%; right: 35%; bottom: 12px; }
 }
 
+/* Fixed bottom nav (desktop), used on the home and Branded Content pages */
+.home-nav { padding: 8px var(--gutter) 40px; }
+@media (min-width: 900px) {
+  .home-nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 20;
+    height: var(--nav-h);
+    padding: 0 var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Screenshot mode for `npm run previews`: page content only, no header or nav */
+.is-preview .site-header,
+.is-preview .site-nav,
+.is-preview .skip-link { display: none !important; }
+
 /* ------------------------------------------------------------------
    Stub pages
    ------------------------------------------------------------------ */
@@ -221,8 +246,7 @@ button {
 }
 .stub__title {
   margin: 0 0 16px;
-  font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(40px, 7vw, 88px);
   line-height: 1;
   letter-spacing: -0.02em;

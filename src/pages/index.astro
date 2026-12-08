@@ -8,26 +8,9 @@ const first = home.clips[0];
 ---
 <Base bodyClass="is-home">
   <link slot="head" rel="preload" as="image" href={first.poster} fetchpriority="high" />
-  <link slot="head" rel="preload" href="/fonts/liberation-serif-regular.ttf" as="font" type="font/ttf" crossorigin />
   <main id="main">
     <h1 class="visually-hidden">{home.header.wordmark}</h1>
     <Stage />
   </main>
   <SiteNav class="home-nav" />
 </Base>
-
-<style is:global>
-  .home-nav { padding: 8px var(--gutter) 40px; }
-  @media (min-width: 900px) {
-    .home-nav {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 20;
-      height: var(--nav-h);
-      padding: 0 var(--gutter);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-  }
-</style>

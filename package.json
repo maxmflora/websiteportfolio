@@ -5,13 +5,17 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "npm run previews",
     "build": "astro build",
     "preview": "astro preview",
+    "previews": "node scripts/make-previews.mjs",
     "placeholders": "bash scripts/make-placeholders.sh",
     "encode": "bash scripts/encode-clip.sh"
   },
   "dependencies": {
-    "@fontsource/instrument-sans": "^5.3.0",
     "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
   }
 }

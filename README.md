@@ -5,7 +5,8 @@ Portfolio site. Built with Astro and plain CSS. The output is static, so it depl
 ```bash
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # static site in dist/
+npm run build    # static site in dist/ (regenerates the Branded Content previews first)
+npx playwright install chromium   # one time per machine, for `npm run previews`
 ```
 
 **Deploy:** connect the repo to Vercel or Netlify. Both detect Astro automatically. If they ask, the build command is `npm run build` and the output folder is `dist`.
@@ -22,7 +23,11 @@ npm run build    # static site in dist/
 | Video stage markup and styles | `src/components/Stage.astro` |
 | Click-to-center swap logic | `src/scripts/stage.ts` |
 | Colors, fonts, header and nav styles | `src/styles/global.css` |
-| Inner pages (stubs for now) | `src/pages/*.astro` |
+| Branded Content projects (titles, clients, videos, descriptions, order) | `src/data/branded-content.json` |
+| Branded Content list page and project template | `src/pages/branded-content/index.astro`, `src/pages/branded-content/[slug].astro` |
+| Hover-preview logic for the list | `src/scripts/work-list.ts` |
+| Hover-preview screenshots (generated) | `public/previews/` |
+| Other inner pages (stubs for now) | `src/pages/*.astro` |
 
 You shouldn't need to touch any component to swap content. Edit `home.json` and the files in `public/media/`.
 
@@ -74,6 +79,31 @@ Replace `public/media/mojo-man-poster.jpg` and `public/media/banjo.jpg` (keep th
 - `site.url`: set this to the real domain before launch. Social share links use it.
 
 To regenerate the placeholder media (for example, after deleting it by accident), run `npm run placeholders`.
+
+---
+
+## Branded Content
+
+`/branded-content` is a list of project titles. On a computer, hovering (or tabbing to) a title shows a screenshot of the top of that project's page and dims the other rows. On phones and tablets it's just the list, and no preview images are downloaded. Each title links to `/branded-content/<slug>`, built from one shared template.
+
+**Adding, editing or reordering projects:** everything is in `src/data/branded-content.json`. The list shows projects in the order they appear in the file, and Previous / Next on the project pages follow the same order. Each entry:
+
+```json
+{
+  "slug": "og-spice-guy-high-quality-organics",
+  "title": "OG Spice Guy",
+  "client": "High Quality Organics",
+  "previewImage": "/previews/og-spice-guy-high-quality-organics.jpg",
+  "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
+  "description": "Placeholder"
+}
+```
+
+- `slug` is the page address. Use lowercase words joined by hyphens. Keep `previewImage` as `/previews/<slug>.jpg`.
+- `client` can be `null` to show the title only.
+- `fullVideo` is either a YouTube video (`"type": "youtube"`, the video ID from the URL, and optional `start` / `end` in seconds) or a self-hosted file (`{ "type": "file", "mp4": "/media/…/full.mp4", "webm": "/media/…/full.webm", "poster": "/media/…/poster.jpg" }`). While `id` is `PLACEHOLDER`, the page shows a "Video coming soon" box.
+
+**Regenerating the hover previews:** run `npm run previews` after changing any project page. It starts the site in the background, screenshots the top of each project page at 1440×900 with the header and nav hidden (that's what `?preview=1` on a URL does), and saves 960×600 JPEGs to `public/previews/`. It also runs automatically before every `npm run build`. Commit the updated images. If Playwright's browser isn't installed (for example on Vercel or Netlify's build machines), the script says so and keeps the committed images, so the build still works.
 
 ---
 

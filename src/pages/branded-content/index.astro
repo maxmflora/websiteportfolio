@@ -1,0 +1,150 @@
+---
+/**
+ * Branded Content index: a text-only list of projects.
+ * Hover or focus a row (on devices with a real mouse) to see a screenshot of that project's page.
+ * Content and order come from src/data/branded-content.json. Behaviour lives in src/scripts/work-list.ts.
+ */
+import Base from '../../layouts/Base.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import projects from '../../data/branded-content.json';
+import home from '../../data/home.json';
+---
+<Base
+  title={`Branded Content | ${home.header.name}`}
+  description={`Branded content by ${home.header.name}: ${projects.map((p) => p.title).join(', ')}.`}
+  bodyClass="is-work"
+>
+  <main id="main" class="work">
+    <h1 class="visually-hidden">Branded Content</h1>
+    <ul class="work-list" role="list" data-work-list>
+      {projects.map((project) => (
+        <li>
+          <a
+            class="work-row"
+            href={`/branded-content/${project.slug}`}
+            data-preview={project.previewImage}
+            data-preview-alt={`Preview of the ${project.title} project page`}
+          >
+            <span class="work-row__title">{project.title}</span>
+            {project.client && <span class="work-row__client">{project.client}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Filled with one <img> per project by work-list.ts, only on mouse-and-hover devices -->
+    <div class="work-preview" data-work-preview hidden></div>
+  </main>
+  <SiteNav class="home-nav" />
+</Base>
+
+<script>
+  import { initWorkList } from '../../scripts/work-list';
+  initWorkList();
+</script>
+
+<style is:global>
+  .work {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    padding: calc(var(--header-h) + 8px) var(--gutter) 40px;
+  }
+
+  .work-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .work-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 64px;
+    justify-content: center;
+    padding: 14px 0;
+    text-decoration: none;
+    transition: opacity 0.2s var(--ease);
+  }
+  .work-row__title {
+    font-weight: 700;
+    font-size: clamp(36px, 9vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .work-row__client {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .work-row:focus-visible { outline-offset: 6px; }
+
+  /* While one row is active, the others step back */
+  .work-list.is-active .work-row:not(.is-current) { opacity: 0.22; }
+
+  /* The floating preview (desktop only; never shown on touch) */
+  .work-preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    width: clamp(360px, 30vw, 480px);
+    aspect-ratio: 16 / 10;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .work-preview__frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--bg-raised);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.08);
+    opacity: 0;
+    transform: scale(0.94);
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .work-preview.is-visible .work-preview__frame { opacity: 1; transform: none; }
+  .work-preview img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.15s linear;
+  }
+  .work-preview img.is-shown { opacity: 1; }
+
+  @media (min-width: 900px) {
+    .work {
+      padding: var(--header-h) var(--gutter) var(--nav-h);
+      padding-left: clamp(40px, 9vw, 160px);
+    }
+    .work-row {
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: baseline;
+      gap: 20px;
+      min-height: 0;
+      padding: clamp(8px, 2.2svh, 24px) 0;
+    }
+    .work-row__title { font-size: clamp(40px, min(5vw, 6.6svh), 76px); }
+  }
+
+  /* Reduced motion: preview sits in one fixed spot and swaps instantly */
+  @media (prefers-reduced-motion: reduce) {
+    .work-row,
+    .work-preview__frame,
+    .work-preview img { transition: none !important; }
+    .work-preview {
+      top: auto;
+      left: auto;
+      right: var(--gutter);
+      bottom: calc(var(--nav-h) + 16px);
+      transform: none !important;
+    }
+    .work-preview__frame { transform: none; }
+  }
+</style>
