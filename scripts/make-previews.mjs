@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Screenshot the top of every Branded Content project page for the hover previews.
+ * Screenshot the top of every project page (Branded Content and Personal Projects) for the hover previews.
  *
  *   npm run previews            (also runs automatically before `npm run build`)
  *
- * Starts the Astro dev server, opens /branded-content/<slug>?preview=1 for each project in
- * src/data/branded-content.json at 1440x900 (header and nav hidden by ?preview=1), and saves
+ * Starts the Astro dev server, opens /<section>/<slug>?preview=1 for each project in
+ * src/data/<section>.json at 1440x900 (header and nav hidden by ?preview=1), and saves
  * public/previews/<slug>.jpg at 960x600 (16:10), which is sharp at the preview's display size.
  *
  * If Playwright's browser isn't installed (for example on a hosting provider's build machine),
@@ -22,7 +22,12 @@ const strict = process.argv.includes('--strict');
 const outDir = path.join(root, 'public', 'previews');
 const MAX_BYTES = 150 * 1024;
 
-const projects = JSON.parse(await readFile(path.join(root, 'src/data/branded-content.json'), 'utf8'));
+const sections = ['branded-content', 'personal-projects'];
+const projects = [];
+for (const section of sections) {
+  const list = JSON.parse(await readFile(path.join(root, `src/data/${section}.json`), 'utf8'));
+  for (const { slug } of list) projects.push({ section, slug });
+}
 
 function skip(reason) {
   const msg = `previews: skipped (${reason}). Existing images in public/previews are kept.`;
@@ -62,11 +67,11 @@ try {
     reducedMotion: 'reduce',
   });
 
-  for (const { slug } of projects) {
+  for (const { section, slug } of projects) {
     const file = path.join(outDir, `${slug}.jpg`);
     try {
       // Not 'networkidle': embedded players (YouTube, TikTok) can keep the network busy indefinitely.
-      const res = await page.goto(`${base}/branded-content/${slug}?preview=1`, { waitUntil: 'load' });
+      const res = await page.goto(`${base}/${section}/${slug}?preview=1`, { waitUntil: 'load' });
       if (!res || !res.ok()) throw new Error(`HTTP ${res?.status()}`);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(2500); // let any embed above the fold draw its thumbnail

@@ -24,7 +24,8 @@ npx playwright install chromium   # one time per machine, for `npm run previews`
 | Click-to-center swap logic | `src/scripts/stage.ts` |
 | Colors, fonts, header and nav styles | `src/styles/global.css` |
 | Branded Content projects (titles, clients, videos, descriptions, order) | `src/data/branded-content.json` |
-| Branded Content list page and project template | `src/pages/branded-content/index.astro`, `src/pages/branded-content/[slug].astro` |
+| Personal Projects (same format as Branded Content) | `src/data/personal-projects.json` |
+| List page and project page templates (shared by both sections) | `src/components/WorkList.astro`, `src/components/ProjectPage.astro` |
 | Hover-preview logic for the list | `src/scripts/work-list.ts` |
 | Hover-preview screenshots (generated) | `public/previews/` |
 | Other inner pages (stubs for now) | `src/pages/*.astro` |
@@ -85,7 +86,9 @@ To regenerate the placeholder media (for example, after deleting it by accident)
 
 ---
 
-## Branded Content
+## Branded Content and Personal Projects
+
+Both sections work the same way. Everything below about Branded Content also applies to `/personal-projects`, whose projects live in `src/data/personal-projects.json`.
 
 `/branded-content` is a list of project titles. On a computer, hovering (or tabbing to) a title shows a screenshot of the top of that project's page and dims the other rows. On phones and tablets it's just the list, and no preview images are downloaded. Each title links to `/branded-content/<slug>`, built from one shared template.
 

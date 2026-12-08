@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "screenwriting",
+    "title": "Screenwriting",
+    "client": null,
+    "previewImage": "/previews/screenwriting.jpg",
+    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
+    "description": "Placeholder"
+  },
+  {
+    "slug": "the-matinee",
+    "title": "The Matinee",
+    "client": null,
+    "previewImage": "/previews/the-matinee.jpg",
+    "fullVideo": { "type": "file", "mp4": "/media/the-matinee/full.mp4", "webm": "/media/the-matinee/full.webm", "poster": "/media/the-matinee/poster.jpg" },
+    "description": "Placeholder"
+  },
+  {
+    "slug": "mojo-man",
+    "title": "Mojo Man",
+    "client": null,
+    "previewImage": "/previews/mojo-man.jpg",
+    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
+    "description": "Placeholder"
+  },
+  {
+    "slug": "the-westwood-enabler",
+    "title": "The Westwood Enabler",
+    "client": null,
+    "previewImage": "/previews/the-westwood-enabler.jpg",
+    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
+    "description": "Placeholder"
+  }
+]

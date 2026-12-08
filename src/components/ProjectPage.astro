@@ -1,0 +1,340 @@
+---
+/**
+ * Shared template for every project page (Branded Content and Personal Projects).
+ * Content comes from the section's JSON file in src/data (one entry per project, in list order).
+ *
+ * A project with a `body` array renders those blocks in order (see README for the block types).
+ * A project without one shows the stub layout: hero video (or placeholder) and description.
+ */
+import Base from '../layouts/Base.astro';
+import home from '../data/home.json';
+
+export type Project = {
+  slug: string;
+  title: string;
+  client: string | null;
+  previewImage: string;
+  fullVideo: unknown;
+  description: string;
+  body?: unknown[];
+};
+type Video =
+  | { type: 'youtube'; id: string; start?: number; end?: number | null }
+  | { type: 'file'; mp4: string; webm?: string; poster?: string };
+type Block =
+  | { type: 'lede'; text: string }
+  | { type: 'text'; paragraphs: string[] }
+  | { type: 'heading'; text: string }
+  | { type: 'images'; items: { src: string; alt: string; width: number; height: number }[] }
+  | { type: 'youtube'; id: string; start?: number; end?: number | null; title: string }
+  | { type: 'video'; mp4: string; webm?: string; poster?: string; title: string }
+  | { type: 'links'; label?: string; items: { label: string; href: string }[] };
+
+interface Props { project: Project; prev: Project; next: Project; basePath: string; kind: string }
+const { project, prev, next, basePath, kind } = Astro.props;
+const body = ((project as { body?: Block[] }).body ?? []) as Block[];
+const hasBody = body.length > 0;
+const video = project.fullVideo as Video | null;
+
+const isPlaceholder = (v: string | undefined) => !v || v === 'PLACEHOLDER';
+const youtubeSrc = (id: string, start?: number, end?: number | null) => {
+  const params = new URLSearchParams({ rel: '0', modestbranding: '1' });
+  if (start) params.set('start', String(start));
+  if (end) params.set('end', String(end));
+  return `https://www.youtube-nocookie.com/embed/${id}?${params}`;
+};
+// Paragraph text may contain links written as [link text](https://…).
+const linkPattern = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+const inline = (text: string) => {
+  const parts: ({ text: string; href?: string })[] = [];
+  let last = 0;
+  for (const m of text.matchAll(linkPattern)) {
+    if (m.index! > last) parts.push({ text: text.slice(last, m.index) });
+    parts.push({ text: m[1], href: m[2] });
+    last = m.index! + m[0].length;
+  }
+  if (last < text.length) parts.push({ text: text.slice(last) });
+  return parts;
+};
+const clock = (sec = 0) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+
+const embedSrc = video?.type === 'youtube' && !isPlaceholder(video.id) ? youtubeSrc(video.id, video.start, video.end) : null;
+const fileVideo = video?.type === 'file' && !isPlaceholder(video.mp4) ? video : null;
+// Projects with a body skip the hero unless they set a real video; stubs always show the placeholder.
+const showHero = Boolean(embedSrc || fileVideo || !hasBody);
+
+const label = (p: Project) => (p.client ? `${p.title}, ${p.client}` : p.title);
+const metaDescription = isPlaceholder(project.description) || project.description === 'Placeholder'
+  ? `${label(project)}. ${kind} by ${home.header.name}.`
+  : project.description;
+---
+<Base
+  title={`${project.title} | ${home.header.name}`}
+  description={metaDescription}
+>
+  <main id="main" class="project">
+    <header class="project__head">
+      <h1 class="project__title">{project.title}</h1>
+      {project.client && <p class="project__client">{project.client}</p>}
+    </header>
+
+    {showHero && (
+      <div class="project__media">
+        {embedSrc ? (
+          <iframe
+            src={embedSrc}
+            title={`${project.title} video`}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        ) : fileVideo ? (
+          <video controls playsinline preload="metadata" poster={fileVideo.poster}>
+            {fileVideo.webm && <source src={fileVideo.webm} type="video/webm" />}
+            <source src={fileVideo.mp4} type="video/mp4" />
+          </video>
+        ) : (
+          <div class="project__placeholder"><span>Video coming soon</span></div>
+        )}
+      </div>
+    )}
+
+    {hasBody ? (
+      <div class="story">
+        {body.map((block) => {
+          switch (block.type) {
+            case 'lede':
+              return <p class="story__lede">{block.text}</p>;
+            case 'text':
+              return (
+                <div class="story__text">
+                  {block.paragraphs.map((t) => (
+                    <p>{inline(t).map((part) => part.href
+                      ? <a href={part.href} rel="noopener" target="_blank">{part.text}</a>
+                      : part.text)}</p>
+                  ))}
+                </div>
+              );
+            case 'heading':
+              return <h2 class="story__heading">{block.text}</h2>;
+            case 'images':
+              return (
+                <div class="story__images">
+                  {block.items.map((img) => (
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      width={img.width}
+                      height={img.height}
+                      loading="lazy"
+                      decoding="async"
+                      style={`flex: ${(img.width / img.height).toFixed(3)} 1 0`}
+                    />
+                  ))}
+                </div>
+              );
+            case 'youtube':
+              return (
+                <figure class="story__video">
+                  <div class="story__frame">
+                    <iframe
+                      src={youtubeSrc(block.id, block.start, block.end)}
+                      title={`${block.title} (${clock(block.start)} to ${block.end ? clock(block.end) : 'end'})`}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen
+                    ></iframe>
+                  </div>
+                </figure>
+              );
+            case 'video':
+              return (
+                <figure class="story__video">
+                  <div class="story__frame">
+                    <video controls playsinline preload="none" poster={block.poster} aria-label={block.title}>
+                      {block.webm && <source src={block.webm} type="video/webm" />}
+                      <source src={block.mp4} type="video/mp4" />
+                    </video>
+                  </div>
+                </figure>
+              );
+            case 'links':
+              return (
+                <div class="story__links">
+                  {block.label && <p class="story__links-label">{block.label}</p>}
+                  <ul role="list">
+                    {block.items.map((l) => (
+                      <li><a href={l.href} rel="noopener" target="_blank">{l.label}</a></li>
+                    ))}
+                  </ul>
+                </div>
+              );
+          }
+        })}
+      </div>
+    ) : (
+      <div class="project__body">
+        <p class="project__description">{project.description}</p>
+      </div>
+    )}
+
+    <nav class="project__pager" aria-label="More projects">
+      <a class="pager-link pager-link--prev" href={`${basePath}/${prev.slug}`} rel="prev">
+        <span class="pager-link__dir">Previous project</span>
+        <span class="pager-link__title">{prev.title}</span>
+      </a>
+      <a class="pager-link pager-link--next" href={`${basePath}/${next.slug}`} rel="next">
+        <span class="pager-link__dir">Next project</span>
+        <span class="pager-link__title">{next.title}</span>
+      </a>
+    </nav>
+  </main>
+</Base>
+
+<style>
+  .project {
+    width: min(1200px, 100% - 2 * var(--gutter));
+    margin-inline: auto;
+    padding-top: calc(var(--header-h) + clamp(16px, 4vh, 48px));
+  }
+  .project__head { margin-bottom: clamp(20px, 3vh, 32px); }
+  .project__title {
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(40px, 6vw, 84px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .project__client {
+    margin: 14px 0 0;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .project__media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--bg-raised);
+  }
+  .project__media iframe,
+  .project__media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .project__placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .project__body { max-width: 680px; padding-block: clamp(28px, 5vh, 56px); }
+  .project__description { margin: 0; font-size: 18px; line-height: 1.6; color: var(--text-dim); }
+
+  .project__pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 28px 40px;
+    border-top: 1px solid var(--line);
+  }
+  .pager-link { display: grid; gap: 6px; text-decoration: none; }
+  .pager-link--next { text-align: right; }
+  .pager-link__dir {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .pager-link__title {
+    font-weight: 700;
+    font-size: clamp(20px, 2.4vw, 30px);
+    line-height: 1.1;
+  }
+  .pager-link:hover .pager-link__dir,
+  .pager-link:focus-visible .pager-link__dir { color: var(--text); }
+
+
+  /* ---------- Story blocks (projects with a body) ---------- */
+  .story {
+    display: grid;
+    gap: clamp(28px, 4vw, 48px);
+    padding-bottom: clamp(48px, 8vh, 96px);
+  }
+  .story__lede {
+    margin: 0;
+    max-width: 680px; /* same measure as .story__text */
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.15;
+  }
+  .story__text { max-width: 680px; }
+  .story__text p {
+    margin: 0;
+    font-size: clamp(18px, 1.5vw, 21px);
+    line-height: 1.6;
+    color: rgb(255 255 255 / 0.82);
+  }
+  .story__text p + p { margin-top: 1em; }
+  .story__heading {
+    margin: clamp(16px, 3vw, 32px) 0 0;
+    padding-top: clamp(24px, 3vw, 36px);
+    border-top: 1px solid var(--line);
+    font-weight: 700;
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1.05;
+  }
+
+  .story__images {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    max-width: 860px;
+  }
+  .story__images img { min-width: 0; width: 100%; height: auto; }
+  @media (max-width: 599px) {
+    .story__images { flex-direction: column; }
+    .story__images img { flex: none !important; }
+  }
+
+  .story__video { margin: 0; max-width: 960px; }
+  .story__frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--bg-raised);
+  }
+  .story__frame iframe,
+  .story__frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .story__text a,
+  .story__links a { color: var(--text); text-underline-offset: 4px; }
+
+  .story__links { padding-top: clamp(24px, 3vw, 36px); border-top: 1px solid var(--line); }
+  .story__links-label {
+    margin: 0 0 14px;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .story__links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    font-size: clamp(18px, 1.6vw, 22px);
+  }
+</style>

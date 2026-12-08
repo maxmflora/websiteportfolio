@@ -1,0 +1,12 @@
+---
+// Personal Projects list. Content and order come from src/data/personal-projects.json.
+import WorkList from '../../components/WorkList.astro';
+import projects from '../../data/personal-projects.json';
+import home from '../../data/home.json';
+---
+<WorkList
+  heading="Personal Projects"
+  description={`Personal projects by ${home.header.name}: ${projects.map((p) => p.title).join(', ')}.`}
+  basePath="/personal-projects"
+  projects={projects}
+/>
