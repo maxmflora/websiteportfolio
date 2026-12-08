@@ -56,16 +56,19 @@ npm run encode -- path/to/arizona_master.mov og-spice-arizona
 
 The arguments are: source file, folder name (slug), and optionally where the preview loop starts (in seconds) and how long it runs. Leave those off and the thumbnail loops the whole clip. The poster is grabbed from the preview start point; to grab it elsewhere, put `POSTER_AT=3` (seconds) in front of the command.
 
-The four slugs are:
+The five home-page slugs are:
 
 1. `og-spice-arizona`: OG Spice Guy, Arizona episode, loading chilis (plays first)
 2. `talk-with-turek-comedian`: Talk with Turek, comedian episode
-3. `einsteins-suite-trailer`: Einstein Suite trailer
+3. `einstein-suite-aaron-ames`: Einstein Suite, Aaron Ames trailer
 4. `the-matinee`: The Matinee
+5. `tech-transfer-preview`: Tech Transfer preview
+
+(`einsteins-suite-trailer` is no longer on the home page but is still used by The Einstein Suite project page.)
 
 **Changing order or titles:** reorder or edit the `clips` array in `home.json`. The first clip in the list is the one that autoplays on load. `title` shows under the featured video and on thumbnail hover.
 
-**Adding a clip:** add a new folder and a new entry in `clips`. The rail takes three thumbnails comfortably on a laptop screen. More than that and it will want a redesign.
+**Adding a clip:** add a new folder and a new entry in `clips`. The rail fits four thumbnails on a laptop screen (five clips in all, counting the featured one). More than that and it will want a redesign.
 
 ## Swapping in the stills
 

@@ -35,11 +35,11 @@
       "poster": "/media/talk-with-turek-comedian/poster.jpg"
     },
     {
-      "id": "einsteins-suite-trailer",
+      "id": "einstein-suite-aaron-ames",
       "title": "Einstein Suite",
-      "full": { "mp4": "/media/einsteins-suite-trailer/full.mp4", "webm": "/media/einsteins-suite-trailer/full.webm" },
-      "preview": { "mp4": "/media/einsteins-suite-trailer/preview.mp4", "webm": "/media/einsteins-suite-trailer/preview.webm" },
-      "poster": "/media/einsteins-suite-trailer/poster.jpg"
+      "full": { "mp4": "/media/einstein-suite-aaron-ames/full.mp4", "webm": "/media/einstein-suite-aaron-ames/full.webm" },
+      "preview": { "mp4": "/media/einstein-suite-aaron-ames/preview.mp4", "webm": "/media/einstein-suite-aaron-ames/preview.webm" },
+      "poster": "/media/einstein-suite-aaron-ames/poster.jpg"
     },
     {
       "id": "the-matinee",
@@ -47,6 +47,13 @@
       "full": { "mp4": "/media/the-matinee/full.mp4", "webm": "/media/the-matinee/full.webm" },
       "preview": { "mp4": "/media/the-matinee/preview.mp4", "webm": "/media/the-matinee/preview.webm" },
       "poster": "/media/the-matinee/poster.jpg"
+    },
+    {
+      "id": "tech-transfer-preview",
+      "title": "Tech Transfer",
+      "full": { "mp4": "/media/tech-transfer-preview/full.mp4", "webm": "/media/tech-transfer-preview/full.webm" },
+      "preview": { "mp4": "/media/tech-transfer-preview/preview.mp4", "webm": "/media/tech-transfer-preview/preview.webm" },
+      "poster": "/media/tech-transfer-preview/poster.jpg"
     }
   ],
 

@@ -1,9 +1,11 @@
 ---
 import home from '../data/home.json';
+import SiteNav from './SiteNav.astro';
 const { wordmark } = home.header;
 ---
 <header class="site-header">
   <a class="wordmark" href="/" aria-label={`${wordmark}: home`}>
     <span class="wordmark__name">{wordmark}</span>
   </a>
+  <SiteNav class="header-nav" />
 </header>

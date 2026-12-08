@@ -49,7 +49,7 @@
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
   --gutter: clamp(16px, 3vw, 40px);
   --header-h: 84px;
-  --nav-h: 76px;
+  --page-bottom: 32px;   /* breathing room under full-height layouts */
 
   color-scheme: dark;
 }
@@ -129,6 +129,8 @@ button {
   padding: 0 var(--gutter);
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 32px;
   pointer-events: none;
   /* soft scrim so the name reads over footage */
   background: linear-gradient(to bottom, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0));
@@ -161,18 +163,30 @@ button {
   align-items: center;
 }
 .site-nav li { display: flex; align-items: center; }
+.site-nav {
+  /* Top menu, in the header beside the wordmark: 26px on a 1440px-wide screen,
+     scaling down with the window so it stays on one line */
+  --nav-size: min(26px, 1.81vw);
+  --nav-pad: clamp(8px, 1.1vw, 16px);
+  pointer-events: auto;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.55);
+}
+/* line the last item's text up with the page gutter */
+.header-nav ul { margin-right: calc(var(--nav-pad) * -1); }
 .site-nav li + li::before {
   content: '';
   width: 1px;
-  height: 12px;
+  height: calc(var(--nav-size) * 0.7);
   background: var(--line);
 }
 .site-nav a {
   position: relative;
   display: inline-block;
-  padding: 10px clamp(14px, 2vw, 28px);
-  font-size: 12px;
-  letter-spacing: 0.24em;
+  padding: 10px var(--nav-pad);
+  font-size: var(--nav-size);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--text-dim);
@@ -181,8 +195,8 @@ button {
 .site-nav a::after {
   content: '';
   position: absolute;
-  left: clamp(14px, 2vw, 28px);
-  right: calc(clamp(14px, 2vw, 28px) + 0.24em);
+  left: var(--nav-pad);
+  right: calc(var(--nav-pad) + 0.08em);
   bottom: 4px;
   height: 1px;
   background: var(--accent);
@@ -199,27 +213,22 @@ button {
 .site-nav a:focus-visible { outline-offset: -2px; }
 
 @media (max-width: 899px) {
-  .site-nav ul { flex-direction: column; align-items: stretch; }
-  .site-nav li { justify-content: center; border-top: 1px solid var(--line); }
-  .site-nav li:last-child { border-bottom: 1px solid var(--line); }
-  .site-nav li + li::before { display: none; }
-  .site-nav a { padding: 18px 0; width: 100%; text-align: center; }
-  .site-nav a::after { left: 35%; right: 35%; bottom: 12px; }
-}
-
-/* Fixed bottom nav (desktop), used on the home and Branded Content pages */
-.home-nav { padding: 8px var(--gutter) 40px; }
-@media (min-width: 900px) {
-  .home-nav {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    z-index: 20;
-    height: var(--nav-h);
-    padding: 0 var(--gutter);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  /* Phones and tablets: the header sits in the page flow (it scrolls away) and grows to fit
+     the wordmark plus the menu, which wraps under it. Pages then only need a little top space. */
+  :root { --header-h: 20px; }
+  .site-header {
+    position: relative;
+    height: auto;
+    padding-block: 20px 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    background: none;
   }
+  .site-nav { --nav-size: 15px; --nav-pad: 0px; }   /* two rows on most phones */
+  .site-nav ul { flex-wrap: wrap; justify-content: flex-start; gap: 0 14px; }
+  .site-nav li + li::before { display: none; }
+  .site-nav a { padding: 5px 0; }
 }
 
 /* Screenshot mode for `npm run previews`: page content only, no header or nav */

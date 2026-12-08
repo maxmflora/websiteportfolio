@@ -1,7 +1,6 @@
 ---
 // Temporary layout for inner pages until they're built out.
 import Base from './Base.astro';
-import SiteNav from '../components/SiteNav.astro';
 import home from '../data/home.json';
 
 interface Props { title: string; blurb?: string }
@@ -14,6 +13,5 @@ const { title, blurb = 'This page is in the edit bay. Check back soon.' } = Astr
       <h1 class="stub__title">{title}</h1>
       <p class="stub__text">{blurb} <a href="/">Back to the reel</a>.</p>
     </main>
-    <SiteNav />
   </div>
 </Base>

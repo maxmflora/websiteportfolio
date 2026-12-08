@@ -7,7 +7,6 @@
  * A project without one shows the stub layout: hero video (or placeholder) and description.
  */
 import Base from '../../layouts/Base.astro';
-import SiteNav from '../../components/SiteNav.astro';
 import projects from '../../data/branded-content.json';
 import home from '../../data/home.json';
 
@@ -196,7 +195,6 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
       </a>
     </nav>
   </main>
-  <SiteNav class="project-nav" />
 </Base>
 
 <style>
@@ -272,7 +270,6 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
   .pager-link:hover .pager-link__dir,
   .pager-link:focus-visible .pager-link__dir { color: var(--text); }
 
-  .project-nav { padding: 8px var(--gutter) 40px; }
 
   /* ---------- Story blocks (projects with a body) ---------- */
   .story {

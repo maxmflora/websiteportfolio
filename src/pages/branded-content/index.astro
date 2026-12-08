@@ -5,7 +5,6 @@
  * Content and order come from src/data/branded-content.json. Behaviour lives in src/scripts/work-list.ts.
  */
 import Base from '../../layouts/Base.astro';
-import SiteNav from '../../components/SiteNav.astro';
 import projects from '../../data/branded-content.json';
 import home from '../../data/home.json';
 ---
@@ -35,7 +34,6 @@ import home from '../../data/home.json';
     <!-- Filled with one <img> per project by work-list.ts, only on mouse-and-hover devices -->
     <div class="work-preview" data-work-preview hidden></div>
   </main>
-  <SiteNav class="home-nav" />
 </Base>
 
 <script>
@@ -45,9 +43,8 @@ import home from '../../data/home.json';
 
 <style is:global>
   .work {
-    min-height: 100svh;
     display: grid;
-    align-content: center;
+    align-content: start;
     padding: calc(var(--header-h) + 8px) var(--gutter) 40px;
   }
 
@@ -119,7 +116,9 @@ import home from '../../data/home.json';
 
   @media (min-width: 900px) {
     .work {
-      padding: var(--header-h) var(--gutter) var(--nav-h);
+      min-height: 100svh;
+      align-content: center;
+      padding: var(--header-h) var(--gutter) var(--page-bottom);
       padding-left: clamp(40px, 9vw, 160px);
     }
     .work-row {
@@ -142,7 +141,7 @@ import home from '../../data/home.json';
       top: auto;
       left: auto;
       right: var(--gutter);
-      bottom: calc(var(--nav-h) + 16px);
+      bottom: var(--page-bottom);
       transform: none !important;
     }
     .work-preview__frame { transform: none; }

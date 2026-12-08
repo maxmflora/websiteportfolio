@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Stage from '../components/Stage.astro';
-import SiteNav from '../components/SiteNav.astro';
 import home from '../data/home.json';
 
 const first = home.clips[0];
@@ -12,5 +11,4 @@ const first = home.clips[0];
     <h1 class="visually-hidden">{home.header.wordmark}</h1>
     <Stage />
   </main>
-  <SiteNav class="home-nav" />
 </Base>
