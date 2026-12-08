@@ -13,7 +13,7 @@
  * Pass --strict to make that an error. One-time setup on a new machine:
  *   npx playwright install chromium
  */
-import { mkdir, readFile, stat } from 'node:fs/promises';
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -57,13 +57,29 @@ const { dev } = await import('astro');
 const server = await dev({ root, logLevel: 'error', server: { port: 4399, host: '127.0.0.1' } });
 const base = `http://127.0.0.1:${server.address.port}`;
 
+// Scale a 1440x900 PNG down to a 960x600 JPEG using a canvas in a scratch page.
+const shrinkPage = await browser.newPage();
+async function shrink(png) {
+  const dataUrl = await shrinkPage.evaluate(async (src) => {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    const canvas = Object.assign(document.createElement('canvas'), { width: 960, height: 600 });
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, 960, 600);
+    return canvas.toDataURL('image/jpeg', 0.72);
+  }, `data:image/png;base64,${png.toString('base64')}`);
+  return Buffer.from(dataUrl.split(',')[1], 'base64');
+}
+
 let failed = 0;
 try {
   await mkdir(outDir, { recursive: true });
-  // 1440x900 CSS pixels rendered at 2/3 scale gives a 960x600 image.
+  // Capture at 1440x900 at normal scale, then shrink to 960x600. (Capturing at a scale other than 1
+  // squashes third-party embeds such as Instagram's, so the shrinking is done separately.)
   const page = await browser.newPage({
     viewport: { width: 1440, height: 900 },
-    deviceScaleFactor: 2 / 3,
     reducedMotion: 'reduce',
   });
 
@@ -74,8 +90,9 @@ try {
       const res = await page.goto(`${base}/${section}/${slug}?preview=1`, { waitUntil: 'load' });
       if (!res || !res.ok()) throw new Error(`HTTP ${res?.status()}`);
       await page.evaluate(() => document.fonts.ready);
-      await page.waitForTimeout(2500); // let any embed above the fold draw its thumbnail
-      await page.screenshot({ path: file, type: 'jpeg', quality: 72 });
+      await page.waitForTimeout(4000); // let any embed above the fold draw its thumbnail
+      const png = await page.screenshot({ type: 'png' });
+      await writeFile(file, await shrink(png));
       const { size } = await stat(file);
       const kb = Math.round(size / 1024);
       console.log(`✓ previews/${slug}.jpg  ${kb} KB${size > MAX_BYTES ? '  (over 150 KB budget)' : ''}`);

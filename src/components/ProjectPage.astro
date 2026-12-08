@@ -25,6 +25,9 @@ type Block =
   | { type: 'lede'; text: string }
   | { type: 'text'; paragraphs: string[] }
   | { type: 'heading'; text: string }
+  | { type: 'label'; text: string }
+  | { type: 'awards'; items: string[] }
+  | { type: 'instagram'; id: string; title: string }
   | { type: 'images'; items: { src: string; alt: string; width: number; height: number }[] }
   | { type: 'youtube'; id: string; start?: number; end?: number | null; title: string }
   | { type: 'video'; mp4: string; webm?: string; poster?: string; title: string }
@@ -34,6 +37,7 @@ interface Props { project: Project; prev: Project; next: Project; basePath: stri
 const { project, prev, next, basePath, kind } = Astro.props;
 const body = ((project as { body?: Block[] }).body ?? []) as Block[];
 const hasBody = body.length > 0;
+const hasInstagram = body.some((b) => b.type === 'instagram');
 const video = project.fullVideo as Video | null;
 
 const isPlaceholder = (v: string | undefined) => !v || v === 'PLACEHOLDER';
@@ -118,6 +122,26 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
               );
             case 'heading':
               return <h2 class="story__heading">{block.text}</h2>;
+            case 'label':
+              return <p class="story__label">{block.text}</p>;
+            case 'awards':
+              return (
+                <ul class="story__awards" role="list">
+                  {block.items.map((a) => <li>{a}</li>)}
+                </ul>
+              );
+            case 'instagram':
+              return (
+                <figure class="story__insta">
+                  <blockquote
+                    class="instagram-media"
+                    data-instgrm-permalink={`https://www.instagram.com/reel/${block.id}/`}
+                    data-instgrm-version="14"
+                  >
+                    <a href={`https://www.instagram.com/reel/${block.id}/`} rel="noopener" target="_blank">{block.title}</a>
+                  </blockquote>
+                </figure>
+              );
             case 'images':
               return (
                 <div class="story__images">
@@ -192,6 +216,8 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
     </nav>
   </main>
 </Base>
+
+{hasInstagram && <script is:inline async src="https://www.instagram.com/embed.js"></script>}
 
 <style>
   .project {
@@ -295,6 +321,40 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
     font-size: clamp(30px, 4vw, 52px);
     line-height: 1.05;
   }
+
+  /* Small line under a heading, e.g. "Horror, Feature" */
+  .story__label {
+    margin: calc(clamp(28px, 4vw, 48px) * -1 + 10px) 0 0;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .story__label:first-child { margin-top: 0; }
+
+  .story__awards {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 18px;
+    max-width: 680px;
+    border-left: 1px solid var(--line);
+    display: grid;
+    gap: 6px;
+    font-size: clamp(15px, 1.2vw, 17px);
+    line-height: 1.45;
+    color: var(--text-dim);
+  }
+
+  /* Instagram reel, drawn by Instagram's embed.js (which sizes the frame itself) */
+  .story__insta { margin: 0; width: min(400px, 100%); }
+  .story__insta :global(.instagram-media) {
+    margin: 0 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 400px !important;
+    border-radius: 4px !important;
+  }
+  .story__insta blockquote:not(:has(iframe)) a { color: var(--text); text-underline-offset: 4px; }
 
   .story__images {
     display: flex;

@@ -4,31 +4,173 @@
     "title": "Screenwriting",
     "client": null,
     "previewImage": "/previews/screenwriting.jpg",
-    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
-    "description": "Placeholder"
+    "fullVideo": null,
+    "description": "Horror features and pilots by Max Flora, including The Well, Fox Hounds and Maggot Brain.",
+    "body": [
+      {
+        "type": "heading",
+        "text": "The Well"
+      },
+      {
+        "type": "label",
+        "text": "Horror, Feature"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "A fugitive on the run hides in a drought-stricken Texas town, desperate for work and water. A hippie cult takes him in, but their “peace and love” masks a darker demand: that he join in their cruelty toward the rest of society’s forgotten."
+        ]
+      },
+      {
+        "type": "awards",
+        "items": [
+          "Quarterfinalist, Emerging Screenwriters Screenplay Competition 2026"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Fox Hounds"
+      },
+      {
+        "type": "label",
+        "text": "Horror, Pilot (1-hr)"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "A hunting YouTuber, desperate to save her failing channel, sets her sights on a legendary, elusive fox that has driven countless hunters mad."
+        ]
+      },
+      {
+        "type": "awards",
+        "items": [
+          "Quarterfinalist, ScreenCraft TV Pilot Script Competition 2025",
+          "Quarterfinalist, ScreenCraft Horror Competition 2025",
+          "Quarterfinalist, Outstanding Screenplays TV Pilot Competition 2025",
+          "Coverfly Red List, August 2025"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Maggot Brain"
+      },
+      {
+        "type": "label",
+        "text": "Horror, Feature"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "13-year-old Lizzie's math teacher is dating her mom, and ridicules her in front of the class. Luckily, she has the perfect revenge: the flesh-eating worms that killed her dad."
+        ]
+      },
+      {
+        "type": "awards",
+        "items": [
+          "Quarterfinalist, ScreenCraft Screenwriting Fellowship 2024",
+          "Quarterfinalist, ScreenCraft Horror Competition 2024"
+        ]
+      }
+    ]
   },
   {
     "slug": "the-matinee",
     "title": "The Matinee",
     "client": null,
     "previewImage": "/previews/the-matinee.jpg",
-    "fullVideo": { "type": "file", "mp4": "/media/the-matinee/full.mp4", "webm": "/media/the-matinee/full.webm", "poster": "/media/the-matinee/poster.jpg" },
-    "description": "Placeholder"
+    "fullVideo": null,
+    "description": "Max Flora produces The Matinee, a comedic unscripted series on YouTube where four actors write, rehearse and perform a play in one afternoon.",
+    "body": [
+      {
+        "type": "lede",
+        "text": "Looking for the next Backrooms or Obsession? In a world when YouTube creators are defining the future of the film industry, why not look next to the future of reality television: The Matinee."
+      },
+      {
+        "type": "youtube",
+        "id": "w7yD2dZBlS4",
+        "start": 839,
+        "end": 863,
+        "title": "The Matinee, Episode 3: Be The Drug"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "In each episode, the eccentric host Kavalier recruits four unsuspecting actors into a theatrical experiment⁠—⁠forcing them to write, rehearse, and perform a play that afternoon. Their creative process unravels into confusion, ego clashes, and unexpected brilliance. If you like Nathan Fielder or Neighbors on HBO, you’ll love these quirky characters."
+        ]
+      },
+      {
+        "type": "youtube",
+        "id": "w7yD2dZBlS4",
+        "start": 1660,
+        "end": 1683,
+        "title": "The Matinee, Episode 3: Be The Drug"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "I'm producing this comedic unscripted series that has racked up 120K views on YouTube, 95K on Instagram, and almost 7,000 subscribers. I manage the social media accounts and write all the social media content, such as [this viral clip](https://www.instagram.com/reel/DWzz5rkBGjH/) (please excuse his language).",
+          "And at 4 episodes, we're only just getting started.",
+          "You might also like to know that as the producer and stage manager, I make some on-camera appearances myself.",
+          "Directed by Benny Flora & Blake Kaiser."
+        ]
+      }
+    ]
   },
   {
     "slug": "mojo-man",
     "title": "Mojo Man",
     "client": null,
     "previewImage": "/previews/mojo-man.jpg",
-    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
-    "description": "Placeholder"
+    "fullVideo": null,
+    "description": "Mojo Man, a festival-selected comedy short co-written by Max Flora: a suicidal man hires a friend to spend the day with him.",
+    "body": [
+      {
+        "type": "label",
+        "text": "Comedy, Short"
+      },
+      {
+        "type": "instagram",
+        "id": "C_YaYaaxF5z",
+        "title": "Mojo Man on Instagram"
+      },
+      {
+        "type": "lede",
+        "text": "A suicidal man hires a friend to spend the day with him."
+      },
+      {
+        "type": "awards",
+        "items": [
+          "Semi-finalist, Brussels World Film Fest",
+          "Semi-finalist, Palm Springs Underground Movie Awards",
+          "Official Selection, Los Angeles Lift-Off Film Festival",
+          "Official Selection, California International Shorts Festival"
+        ]
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "Co-written by Nate Nagvajara. Directed by Aidan Tracy.",
+          "[Watch it here!](https://youtu.be/UUqCkNH5PqI)"
+        ]
+      }
+    ]
   },
   {
     "slug": "the-westwood-enabler",
     "title": "The Westwood Enabler",
     "client": null,
     "previewImage": "/previews/the-westwood-enabler.jpg",
-    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
-    "description": "Placeholder"
+    "fullVideo": null,
+    "description": "Max Flora wrote for and edited The Westwood Enabler, UCLA’s satire publication, and grew its Instagram from under 100 to over 1,000 followers as editor-in-chief.",
+    "body": [
+      {
+        "type": "text",
+        "paragraphs": [
+          "I wrote for UCLA’s premiere satire publication, The Westwood Enabler, for all four years in college. I was an editor in my third year, on an editorial team that oversaw 20+ writers and made sure to publish a new article every day.",
+          "Then I was editor-in-chief. I was responsible for leading weekly meetings, teaching the writers the rules for Onion-style writing, and maintaining the quality of content.",
+          "That year, I decided it was time to migrate from Facebook to Instagram. We had tens of thousands of followers on Facebook, and less than 100 on Instagram. But in a single school year, I increased our Instagram following to over 1,000. Today, it’s over 10,000."
+        ]
+      }
+    ]
   }
 ]

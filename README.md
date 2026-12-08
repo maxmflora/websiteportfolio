@@ -116,6 +116,9 @@ Both sections work the same way. Everything below about Branded Content also app
 | Opening line, large type | `{ "type": "lede", "text": "…" }` |
 | Paragraphs (link words with `[text](https://…)`) | `{ "type": "text", "paragraphs": ["…", "[I wrote this TikTok.](https://www.tiktok.com/…)"] }` |
 | Section heading | `{ "type": "heading", "text": "On the Road" }` |
+| Small caps line (genre, format), e.g. under a heading | `{ "type": "label", "text": "Horror, Feature" }` |
+| Awards and festival list | `{ "type": "awards", "items": ["Quarterfinalist, ScreenCraft Horror Competition 2025"] }` |
+| Instagram reel (ID from the reel's URL) | `{ "type": "instagram", "id": "C_YaYaaxF5z", "title": "Mojo Man on Instagram" }` |
 | Images side by side (put files in `public/media/branded-content/<slug>/`) | `{ "type": "images", "items": [{ "src": "/media/…jpg", "alt": "…", "width": 858, "height": 482 }] }` |
 | YouTube clip (times in seconds) | `{ "type": "youtube", "id": "BBDHvMHeijs", "start": 0, "end": 34, "title": "Episode title" }` |
 | Self-hosted video file (with play controls) | `{ "type": "video", "mp4": "/media/…/full.mp4", "webm": "/media/…/full.webm", "poster": "/media/…/poster.jpg", "title": "…" }` |
