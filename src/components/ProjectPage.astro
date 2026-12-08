@@ -31,7 +31,7 @@ type Block =
   | { type: 'images'; items: { src: string; alt: string; width: number; height: number }[] }
   | { type: 'youtube'; id: string; start?: number; end?: number | null; title: string }
   | { type: 'video'; mp4: string; webm?: string; poster?: string; title: string }
-  | { type: 'links'; label?: string; items: { label: string; href: string }[] };
+  | { type: 'links'; label?: string; stack?: boolean; items: { label: string; href: string }[] };
 
 interface Props { project: Project; prev: Project; next: Project; basePath: string; kind: string }
 const { project, prev, next, basePath, kind } = Astro.props;
@@ -186,7 +186,7 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
               );
             case 'links':
               return (
-                <div class="story__links">
+                <div class:list={['story__links', { 'story__links--stack': block.stack }]}>
                   {block.label && <p class="story__links-label">{block.label}</p>}
                   <ul role="list">
                     {block.items.map((l) => (
@@ -397,4 +397,15 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
     gap: 12px 28px;
     font-size: clamp(18px, 1.6vw, 22px);
   }
+
+  /* Stacked variant: one link per line, larger (e.g. a list of article headlines) */
+  .story__links--stack:first-child { padding-top: 0; border-top: 0; }
+  .story__links--stack ul {
+    flex-direction: column;
+    gap: 14px;
+    max-width: 760px;
+    font-size: clamp(21px, 2vw, 28px);
+    line-height: 1.25;
+  }
+  .story__links--stack a { text-decoration-thickness: 1px; text-underline-offset: 5px; }
 </style>

@@ -170,6 +170,24 @@
     "description": "Max Flora wrote for and edited The Westwood Enabler, UCLA’s satire publication, and grew its Instagram from under 100 to over 1,000 followers as editor-in-chief.",
     "body": [
       {
+        "type": "links",
+        "stack": true,
+        "items": [
+          {
+            "label": "Opinion: I Went Undercover To Expose Frat Culture And I’m Having The Time Of My Life",
+            "href": "https://westwoodenabler.com/opinion-i-went-undercover-to-expose-frat-culture-and-im-having-the-time-of-my-life/"
+          },
+          {
+            "label": "UCLA Housing Surprised To Learn Elevators Need Permits",
+            "href": "https://westwoodenabler.com/ucla-housing-surprised-to-learn-elevators-need-permits/"
+          },
+          {
+            "label": "Onto The Next Chapter! Senior Gets High And Forgets To Go To Class One Last Time",
+            "href": "https://westwoodenabler.com/onto-the-next-chapter-senior-gets-high-and-forgets-to-go-to-class-one-last-time/"
+          }
+        ]
+      },
+      {
         "type": "text",
         "paragraphs": [
           "I wrote for UCLA’s premiere satire publication, The Westwood Enabler, for all four years in college. I was an editor in my third year, on an editorial team that oversaw 20+ writers and made sure to publish a new article every day.",
