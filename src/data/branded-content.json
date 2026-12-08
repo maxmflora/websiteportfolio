@@ -225,8 +225,35 @@
     "title": "The Einstein Suite",
     "client": "California Institute of Technology",
     "previewImage": "/previews/the-einstein-suite-caltech.jpg",
-    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
-    "description": "Placeholder"
+    "fullVideo": null,
+    "description": "The Einstein Suite: actor Billy Zane chats with the Caltech inventors building technology you’ve never heard of.",
+    "body": [
+      {
+        "type": "lede",
+        "text": "Actor Billy Zane chats with the inventors building technology you’ve never heard of."
+      },
+      {
+        "type": "youtube",
+        "id": "_PFJq0uhLLY",
+        "start": 0,
+        "end": null,
+        "title": "TRAILER (mainstream version) - The Einstein Suite: Hosted by Billy Zane & Fred Farina"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "I produced this trailer and the whole first season of The Einstein Suite. Hosts Billy Zane and Fred Farina, head of Technology Transfer and corporate partnerships at Caltech, chat with the researchers at Caltech who have patented new and exciting technology. What’s even cooler is we shoot in the hotel room where Albert Einstein himself stayed. We have filmed the full season, but it’s yet to be launched.",
+          "I sit in meetings with executive producers to plan out the show’s structure, I help come up with questions for guests, I lug lighting gear up the stairs on our shoot days, and I give notes on the episode and write the intro packages."
+        ]
+      },
+      {
+        "type": "video",
+        "mp4": "/media/einsteins-suite-trailer/full.mp4",
+        "webm": "/media/einsteins-suite-trailer/full.webm",
+        "poster": "/media/einsteins-suite-trailer/poster.jpg",
+        "title": "The Einstein Suite clip"
+      }
+    ]
   },
   {
     "slug": "citizen-kate",
