@@ -124,8 +124,58 @@
     "title": "Talk with Turek",
     "client": "The Turek Clinic",
     "previewImage": "/previews/talk-with-turek-the-turek-clinic.jpg",
-    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
-    "description": "Placeholder"
+    "fullVideo": null,
+    "description": "Talk with Turek: an educational podcast about men’s sexual health from urologist and male fertility specialist Dr. Paul Turek.",
+    "body": [
+      {
+        "type": "lede",
+        "text": "Dr. Paul Turek is a urologist and male fertility specialist who wants to spread the message that it’s not always the woman’s fault."
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "Specifically, when there’s an issue in a straight relationship getting the woman pregnant, ⅓ of the time it’s the man’s fault, and ⅓ of the time it’s some combination of both partners.",
+          "This inspired him to launch Talk with Turek, an educational podcast about men’s sexual health issues, while promoting the brand of his Los Angeles-based clinic."
+        ]
+      },
+      {
+        "type": "youtube",
+        "id": "giphNQnuHU0",
+        "start": 0,
+        "end": null,
+        "title": "Trailer: From Brain to Bedroom: How Stress Hijacks Libido & Your Body | Daniel Levitin, PhD (Ep. 12)"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "Guests include more than just health experts. Past episodes have featured a comedian and a US congressman.",
+          "The dates on the calendar, the emails, the notes on the edit, the YouTube launch⁠—⁠I do it all for this podcast, which has now hit over 1.3M views on YouTube.",
+          "Our recent video I pitched, where he answers commonly searched questions pulled randomly from a fishbowl, has resulted in our most successful social clips. Watch one [on TikTok](https://www.tiktok.com/@drpaulturek/video/7711822507254238494) or [on Instagram](https://www.instagram.com/reel/DgqUjWfAq9o/)."
+        ]
+      },
+      {
+        "type": "links",
+        "label": "Watch and listen",
+        "items": [
+          {
+            "label": "YouTube",
+            "href": "https://www.youtube.com/@TalkWithTurek"
+          },
+          {
+            "label": "Spotify",
+            "href": "https://open.spotify.com/show/32w7ctsBq8jRbqZyl4s3d8"
+          },
+          {
+            "label": "Apple Podcasts",
+            "href": "https://podcasts.apple.com/us/podcast/talk-with-turek/id1760044922"
+          },
+          {
+            "label": "iHeartRadio",
+            "href": "https://www.iheart.com/podcast/269-talk-with-turek-351416702/"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "tech-transfer-caltech",
