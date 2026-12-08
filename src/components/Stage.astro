@@ -3,6 +3,7 @@
  * The home-page video stage: one featured clip, a rail of thumbnails (+ optional stills), and an intro line below.
  * All content comes from src/data/home.json. Behaviour lives in src/scripts/stage.ts.
  */
+import { withBase } from '../lib/url';
 import home from '../data/home.json';
 
 const { clips, stills, stage, intro } = home;
@@ -21,14 +22,14 @@ const [featured, ...rest] = clips;
     <div class="feature__frame" data-feature-mount>
       {[featured].map((clip) => (
         <div class="clip is-featured" data-clip={clip.id} data-title={clip.title}
-             data-full-mp4={clip.full.mp4} data-full-webm={clip.full.webm}>
-          <video class="clip__preview" muted loop playsinline preload="none" poster={clip.poster} aria-hidden="true" tabindex="-1">
-            <source src={clip.preview.webm} type="video/webm" />
-            <source src={clip.preview.mp4} type="video/mp4" />
+             data-full-mp4={withBase(clip.full.mp4)} data-full-webm={withBase(clip.full.webm)}>
+          <video class="clip__preview" muted loop playsinline preload="none" poster={withBase(clip.poster)} aria-hidden="true" tabindex="-1">
+            <source src={withBase(clip.preview.webm)} type="video/webm" />
+            <source src={withBase(clip.preview.mp4)} type="video/mp4" />
           </video>
-          <video class="clip__full" muted loop={!stage.autoAdvance} playsinline preload="auto" poster={clip.poster}>
-            <source src={clip.full.webm} type="video/webm" />
-            <source src={clip.full.mp4} type="video/mp4" />
+          <video class="clip__full" muted loop={!stage.autoAdvance} playsinline preload="auto" poster={withBase(clip.poster)}>
+            <source src={withBase(clip.full.webm)} type="video/webm" />
+            <source src={withBase(clip.full.mp4)} type="video/mp4" />
           </video>
           <button class="clip__select" type="button" hidden aria-label={`Watch ${clip.title}`}>
             <span class="clip__label"><span class="clip__label-title">{clip.title}</span></span>
@@ -60,10 +61,10 @@ const [featured, ...rest] = clips;
       {rest.map((clip) => (
         <li class="rail__slot">
           <div class="clip" data-clip={clip.id} data-title={clip.title}
-               data-full-mp4={clip.full.mp4} data-full-webm={clip.full.webm}>
-            <video class="clip__preview" muted loop playsinline preload="none" poster={clip.poster} aria-hidden="true" tabindex="-1">
-              <source src={clip.preview.webm} type="video/webm" />
-              <source src={clip.preview.mp4} type="video/mp4" />
+               data-full-mp4={withBase(clip.full.mp4)} data-full-webm={withBase(clip.full.webm)}>
+            <video class="clip__preview" muted loop playsinline preload="none" poster={withBase(clip.poster)} aria-hidden="true" tabindex="-1">
+              <source src={withBase(clip.preview.webm)} type="video/webm" />
+              <source src={withBase(clip.preview.mp4)} type="video/mp4" />
             </video>
             <button class="clip__select" type="button" aria-label={`Watch ${clip.title}`}>
               <span class="clip__label"><span class="clip__label-title">{clip.title}</span></span>
@@ -76,8 +77,8 @@ const [featured, ...rest] = clips;
     {stills.length > 0 && <ul class="rail__stills" role="list">
       {stills.map((still) => (
         <li>
-          <a class="still" href={still.href}>
-            <img src={still.image} alt={still.alt} width={still.width} height={still.height} loading="lazy" decoding="async" />
+          <a class="still" href={withBase(still.href)}>
+            <img src={withBase(still.image)} alt={still.alt} width={still.width} height={still.height} loading="lazy" decoding="async" />
             <span class="still__label">{still.label}</span>
           </a>
         </li>

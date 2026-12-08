@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 import '../styles/global.css';
 import home from '../data/home.json';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -17,7 +18,7 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
-const ogImage = new URL(site.ogImage, Astro.site ?? site.url).href;
+const ogImage = new URL(withBase(site.ogImage), Astro.site ?? site.url).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -30,9 +31,9 @@ const ogImage = new URL(site.ogImage, Astro.site ?? site.url).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#000000" />
-    <link rel="preload" href="/fonts/jhc-rasbora-extrabold.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/liberation-serif-regular.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={withBase('/fonts/jhc-rasbora-extrabold.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('/fonts/liberation-serif-regular.ttf')} as="font" type="font/ttf" crossorigin />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.title} />

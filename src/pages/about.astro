@@ -6,11 +6,12 @@
  * Photos in a row are scaled to the same height. On phones the top row stays one row (to keep
  * its order) and the closing rows become two columns.
  */
+import { withBase } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import home from '../data/home.json';
 
 type Photo = { src: string; alt: string; width: number; height: number };
-const m = (file: string) => `/media/about/${file}`;
+const m = (file: string) => withBase(`/media/about/${file}`);
 
 const intro: Photo = { src: m('bluegrass-stage.jpg'), alt: 'A bluegrass trio playing banjo and guitars on a bar stage under colored lights', width: 1200, height: 796 };
 
@@ -57,7 +58,7 @@ const bottomRows: Photo[][] = [
     <div class="about__text">
       <p>But in terms of my professional life, I have experience with on-set production, project management software, creative development, and post-production. I’m just that guy.</p>
       <p>I’m currently a producer of branded content and podcasts for Galaxy Media Ventures. There’s nothing else I’d rather do. I take the client’s intended message and turn it into a story packaged for new media. I understand the social media environment and how to hook an audience, and I’ve learned how to educate viewers on more specialized niches (e.g. spices, fertility, quantum physics).</p>
-      <p>I spent years submitting to contests as a screenwriter, and that’s how I learned to craft a story. I also co-wrote, co-produced, and co-starred in a short film, <a href="/personal-projects/mojo-man">Mojo Man</a>.</p>
+      <p>I spent years submitting to contests as a screenwriter, and that’s how I learned to craft a story. I also co-wrote, co-produced, and co-starred in a short film, <a href={withBase('/personal-projects/mojo-man')}>Mojo Man</a>.</p>
     </div>
 
     <img class="about__single" src={diner.src} alt={diner.alt} width={diner.width} height={diner.height} loading="lazy" decoding="async" />

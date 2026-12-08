@@ -9,7 +9,9 @@ npm run build    # static site in dist/ (regenerates the Branded Content preview
 npx playwright install chromium   # one time per machine, for `npm run previews`
 ```
 
-**Deploy:** connect the repo to Vercel or Netlify. Both detect Astro automatically. If they ask, the build command is `npm run build` and the output folder is `dist`.
+**Deploy:** every push to the default branch publishes the site to GitHub Pages at https://maxmflora.github.io/websiteportfolio/ (workflow: `.github/workflows/deploy.yml`; progress shows in the repo's Actions tab). Because Pages serves the site from `/websiteportfolio/`, always write site paths starting with `/` (like `/media/…` or `/about`) in code and data; they get that prefix automatically when built for Pages, through `withBase()` in `src/lib/url.ts`.
+
+Vercel or Netlify also work: connect the repo, build command `npm run build`, output folder `dist`.
 
 ---
 

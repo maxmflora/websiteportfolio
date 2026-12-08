@@ -6,6 +6,7 @@
  * A project with a `body` array renders those blocks in order (see README for the block types).
  * A project without one shows the stub layout: hero video (or placeholder) and description.
  */
+import { withBase } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import home from '../data/home.json';
 
@@ -94,9 +95,9 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
             allowfullscreen
           ></iframe>
         ) : fileVideo ? (
-          <video controls playsinline preload="metadata" poster={fileVideo.poster}>
-            {fileVideo.webm && <source src={fileVideo.webm} type="video/webm" />}
-            <source src={fileVideo.mp4} type="video/mp4" />
+          <video controls playsinline preload="metadata" poster={withBase(fileVideo.poster)}>
+            {fileVideo.webm && <source src={withBase(fileVideo.webm)} type="video/webm" />}
+            <source src={withBase(fileVideo.mp4)} type="video/mp4" />
           </video>
         ) : (
           <div class="project__placeholder"><span>Video coming soon</span></div>
@@ -115,7 +116,7 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
                 <div class="story__text">
                   {block.paragraphs.map((t) => (
                     <p>{inline(t).map((part) => part.href
-                      ? <a href={part.href} rel="noopener" target="_blank">{part.text}</a>
+                      ? <a href={withBase(part.href)} rel="noopener" target="_blank">{part.text}</a>
                       : part.text)}</p>
                   ))}
                 </div>
@@ -147,7 +148,7 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
                 <div class="story__images">
                   {block.items.map((img) => (
                     <img
-                      src={img.src}
+                      src={withBase(img.src)}
                       alt={img.alt}
                       width={img.width}
                       height={img.height}
@@ -177,9 +178,9 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
               return (
                 <figure class="story__video">
                   <div class="story__frame">
-                    <video controls playsinline preload="none" poster={block.poster} aria-label={block.title}>
-                      {block.webm && <source src={block.webm} type="video/webm" />}
-                      <source src={block.mp4} type="video/mp4" />
+                    <video controls playsinline preload="none" poster={withBase(block.poster)} aria-label={block.title}>
+                      {block.webm && <source src={withBase(block.webm)} type="video/webm" />}
+                      <source src={withBase(block.mp4)} type="video/mp4" />
                     </video>
                   </div>
                 </figure>
@@ -190,7 +191,7 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
                   {block.label && <p class="story__links-label">{block.label}</p>}
                   <ul role="list">
                     {block.items.map((l) => (
-                      <li><a href={l.href} rel="noopener" target="_blank">{l.label}</a></li>
+                      <li><a href={withBase(l.href)} rel="noopener" target="_blank">{l.label}</a></li>
                     ))}
                   </ul>
                 </div>
@@ -205,11 +206,11 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
     )}
 
     <nav class="project__pager" aria-label="More projects">
-      <a class="pager-link pager-link--prev" href={`${basePath}/${prev.slug}`} rel="prev">
+      <a class="pager-link pager-link--prev" href={withBase(`${basePath}/${prev.slug}`)} rel="prev">
         <span class="pager-link__dir">Previous project</span>
         <span class="pager-link__title">{prev.title}</span>
       </a>
-      <a class="pager-link pager-link--next" href={`${basePath}/${next.slug}`} rel="next">
+      <a class="pager-link pager-link--next" href={withBase(`${basePath}/${next.slug}`)} rel="next">
         <span class="pager-link__dir">Next project</span>
         <span class="pager-link__title">{next.title}</span>
       </a>

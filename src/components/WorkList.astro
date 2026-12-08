@@ -4,6 +4,7 @@
  * A text-only list of titles. Hover or focus a row (on devices with a real mouse) to see a
  * screenshot of that project's page. Behaviour lives in src/scripts/work-list.ts.
  */
+import { withBase } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import home from '../data/home.json';
 
@@ -19,8 +20,8 @@ const { heading, description, basePath, projects } = Astro.props;
         <li>
           <a
             class="work-row"
-            href={`${basePath}/${project.slug}`}
-            data-preview={project.previewImage}
+            href={withBase(`${basePath}/${project.slug}`)}
+            data-preview={withBase(project.previewImage)}
             data-preview-alt={`Preview of the ${project.title} project page`}
           >
             <span class="work-row__title">{project.title}</span>

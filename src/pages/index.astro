@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Stage from '../components/Stage.astro';
 import home from '../data/home.json';
@@ -6,7 +7,7 @@ import home from '../data/home.json';
 const first = home.clips[0];
 ---
 <Base bodyClass="is-home">
-  <link slot="head" rel="preload" as="image" href={first.poster} fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href={withBase(first.poster)} fetchpriority="high" />
   <main id="main">
     <h1 class="visually-hidden">{home.header.wordmark}</h1>
     <Stage />

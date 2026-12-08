@@ -1,14 +1,15 @@
 ---
+import { withBase, pathWithoutBase } from '../lib/url';
 import home from '../data/home.json';
 interface Props { class?: string }
 const { class: className = '' } = Astro.props;
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = pathWithoutBase(Astro.url.pathname);
 ---
 <nav class:list={['site-nav', className]} aria-label="Main">
   <ul>
     {home.nav.map((item) => (
       <li>
-        <a href={item.href} aria-current={path === item.href || path.startsWith(`${item.href}/`) ? 'page' : undefined}>{item.label}</a>
+        <a href={withBase(item.href)} aria-current={path === item.href || path.startsWith(`${item.href}/`) ? 'page' : undefined}>{item.label}</a>
       </li>
     ))}
   </ul>
