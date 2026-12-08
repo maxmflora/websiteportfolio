@@ -1,8 +1,10 @@
 ---
 /**
- * About page: opening line, photo grid, then the rest of the copy.
- * Photos live in public/media/about/. Each row of the grid is one array below; photos in a row
- * are scaled to the same height. On phones the grid becomes two columns.
+ * About page. Photos live in public/media/about/.
+ * Layout, top to bottom: intro (photo left, opening line right), a row of three photos,
+ * the first paragraphs, the Mojo Man still, the last paragraphs, then a closing row of photos.
+ * Photos in a row are scaled to the same height. On phones the top row stays one row (to keep
+ * its order) and the closing row becomes two columns.
  */
 import Base from '../layouts/Base.astro';
 import home from '../data/home.json';
@@ -10,23 +12,21 @@ import home from '../data/home.json';
 type Photo = { src: string; alt: string; width: number; height: number };
 const m = (file: string) => `/media/about/${file}`;
 
-const rows: Photo[][] = [
-  [
-    { src: m('bluegrass-stage.jpg'), alt: 'A bluegrass trio playing banjo and guitars on a bar stage under colored lights', width: 1200, height: 796 },
-    { src: m('interview-still.jpg'), alt: 'Seated for an interview in front of a wall of framed portraits', width: 1170, height: 606 },
-    { src: m('on-set-bathroom.jpg'), alt: 'Behind the scenes: setting up a shot in a tiled bathroom, with lights and a monitor in the foreground', width: 900, height: 1200 },
-  ],
-  [
-    { src: m('mojo-man-diner.jpg'), alt: 'A still from Mojo Man: two men talking across a diner table', width: 1200, height: 780 },
-    { src: m('fox-hounds-red-list.png'), alt: 'Fox Hounds is on the Coverfly Red List: #20 Horror and #7 Horror Television (One-hour) in the past month', width: 738, height: 318 },
-    { src: m('beach-bonfire.jpg'), alt: 'Friends around a bonfire on the beach at sunset', width: 1200, height: 900 },
-  ],
-  [
-    { src: m('rally-press-pass.jpg'), alt: 'Four people wearing press passes in a packed arena with FREEDOM signs', width: 1200, height: 900 },
-    { src: m('whitefire-theatre.jpg'), alt: 'Two people on the red carpet in front of a Whitefire Theatre backdrop', width: 900, height: 1200 },
-    { src: m('banjo-pig.jpg'), alt: 'Playing banjo for a pig on a farm', width: 554, height: 1200 },
-    { src: m('bluegrass-black-and-white.jpg'), alt: 'Black-and-white photo of a banjo player singing at a microphone between two guitarists', width: 1200, height: 802 },
-  ],
+const intro: Photo = { src: m('bluegrass-stage.jpg'), alt: 'A bluegrass trio playing banjo and guitars on a bar stage under colored lights', width: 1200, height: 796 };
+
+const topRow: Photo[] = [
+  { src: m('whitefire-theatre.jpg'), alt: 'Two people on the red carpet in front of a Whitefire Theatre backdrop', width: 900, height: 1200 },
+  { src: m('rally-press-pass.jpg'), alt: 'Four people wearing press passes in a packed arena with FREEDOM signs', width: 1200, height: 900 },
+  { src: m('on-set-bathroom.jpg'), alt: 'Behind the scenes: setting up a shot in a tiled bathroom, with lights and a monitor in the foreground', width: 900, height: 1200 },
+];
+
+const diner: Photo = { src: m('mojo-man-diner.jpg'), alt: 'A still from Mojo Man: two men talking across a diner table', width: 1200, height: 780 };
+
+const bottomRow: Photo[] = [
+  { src: m('interview-still.jpg'), alt: 'Seated for an interview in front of a wall of framed portraits', width: 1170, height: 606 },
+  { src: m('beach-bonfire.jpg'), alt: 'Friends around a bonfire on the beach at sunset', width: 1200, height: 900 },
+  { src: m('banjo-pig.jpg'), alt: 'Playing banjo for a pig on a farm', width: 554, height: 1200 },
+  { src: m('bluegrass-black-and-white.jpg'), alt: 'Black-and-white photo of a banjo player singing at a microphone between two guitarists', width: 1200, height: 802 },
 ];
 ---
 <Base
@@ -36,23 +36,15 @@ const rows: Photo[][] = [
   <main id="main" class="about">
     <h1 class="visually-hidden">About</h1>
 
-    <p class="about__lede">I’m a screenwriter, a comedic performer, a banjo player, and a 100% real human being.</p>
+    <div class="about__intro">
+      <img src={intro.src} alt={intro.alt} width={intro.width} height={intro.height} decoding="async" fetchpriority="high" />
+      <p class="about__lede">I’m a screenwriter, a comedic performer, a banjo player, and a 100% real human being.</p>
+    </div>
 
-    <div class="about__photos">
-      {rows.map((row) => (
-        <div class="about__row">
-          {row.map((p) => (
-            <img
-              src={p.src}
-              alt={p.alt}
-              width={p.width}
-              height={p.height}
-              loading="lazy"
-              decoding="async"
-              style={`flex: ${(p.width / p.height).toFixed(3)} 1 0`}
-            />
-          ))}
-        </div>
+    <div class="about__row about__row--keep">
+      {topRow.map((p) => (
+        <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async"
+          style={`flex: ${(p.width / p.height).toFixed(3)} 1 0`} />
       ))}
     </div>
 
@@ -60,9 +52,21 @@ const rows: Photo[][] = [
       <p>But in terms of my professional life, I have experience with on-set production, project management software, creative development, and post-production. I’m just that guy.</p>
       <p>I’m currently a producer of branded content and podcasts for Galaxy Media Ventures. There’s nothing else I’d rather do. I take the client’s intended message and turn it into a story packaged for new media. I understand the social media environment and how to hook an audience, and I’ve learned how to educate viewers on more specialized niches (e.g. spices, fertility, quantum physics).</p>
       <p>I spent years submitting to contests as a screenwriter, and that’s how I learned to craft a story. I also co-wrote, co-produced, and co-starred in a short film, <a href="/personal-projects/mojo-man">Mojo Man</a>.</p>
+    </div>
+
+    <img class="about__single" src={diner.src} alt={diner.alt} width={diner.width} height={diner.height} loading="lazy" decoding="async" />
+
+    <div class="about__text">
       <p>What else, what else…</p>
       <p>My improv team, Hello Wife! performs multiple times a month in indie theaters around LA.</p>
       <p>And I relax by playing bluegrass with my buddies. We’re hired for gigs at bars and private parties around SoCal.</p>
+    </div>
+
+    <div class="about__row">
+      {bottomRow.map((p) => (
+        <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async"
+          style={`flex: ${(p.width / p.height).toFixed(3)} 1 0`} />
+      ))}
     </div>
   </main>
 </Base>
@@ -75,35 +79,26 @@ const rows: Photo[][] = [
     display: grid;
     gap: clamp(28px, 4vw, 48px);
   }
+  .about img { display: block; width: 100%; height: auto; background: var(--bg-raised); }
 
+  /* Intro: photo on the left, opening line on the right */
+  .about__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
   .about__lede {
     margin: 0;
-    max-width: 880px;
-    font-size: clamp(30px, 4.4vw, 56px);
+    font-size: clamp(28px, 3.6vw, 52px);
     line-height: 1.12;
   }
 
-  /* Desktop: rows of photos scaled to a shared height, in the order listed */
-  .about__photos { display: grid; gap: 10px; }
+  /* Rows: photos scaled to a shared height, in the order listed */
   .about__row { display: flex; gap: 10px; align-items: flex-start; }
-  .about__row img {
-    min-width: 0;
-    width: 100%;
-    height: auto;
-    background: var(--bg-raised);
-  }
+  .about__row img { min-width: 0; }
 
-  /* Phones: two columns, photos keep their own shapes */
-  @media (max-width: 599px) {
-    .about__photos { display: block; columns: 2; column-gap: 8px; }
-    .about__row { display: contents; }
-    .about__row img {
-      display: block;
-      flex: none !important;
-      margin-bottom: 8px;
-      break-inside: avoid;
-    }
-  }
+  .about__single { max-width: 860px; }
 
   .about__text { max-width: 680px; }
   .about__text p {
@@ -114,4 +109,15 @@ const rows: Photo[][] = [
   }
   .about__text p + p { margin-top: 1em; }
   .about__text a { color: var(--text); text-underline-offset: 4px; }
+
+  /* Phones: intro stacks (photo, then line); rows become two columns */
+  @media (max-width: 699px) {
+    .about__intro { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 599px) {
+    /* The top row stays one row so its order holds; the closing row becomes two columns */
+    .about__row--keep { gap: 6px; }
+    .about__row:not(.about__row--keep) { display: block; columns: 2; column-gap: 8px; }
+    .about__row:not(.about__row--keep) img { flex: none !important; margin-bottom: 8px; break-inside: avoid; }
+  }
 </style>
