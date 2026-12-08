@@ -260,15 +260,49 @@
     "title": "Citizen Kate",
     "client": null,
     "previewImage": "/previews/citizen-kate.jpg",
-    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
-    "description": "Placeholder"
+    "fullVideo": null,
+    "description": "Max Flora helped Carey Lundin revive Citizen Kate, a comedic political YouTube channel, for the 2024 election.",
+    "body": [
+      {
+        "type": "lede",
+        "text": "Is it possible to make fun of politics in a way that actually inspires young people to participate?"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "I worked as Carey Lundin’s assistant from 2022-2024, aiding her in creative, administrative, and personal tasks. Carey succeeded in comedic and optimistic coverage of politics with her YouTube channel in 2007. But I was challenged to help her revive it for the 2024 election⁠—⁠I don’t need to tell you how much the media landscape changed in those 17 years.",
+          "We had a team of ex-execs from Comedy Central, FOX, and more donating their time. I was the only Zoomer on staff, the one who had to make sure their content would connect with the right audience.",
+          "By 2024, we had our star, comedian Roxanne Acree. We brought the team to Milwaukee for the Republican National Convention and Chicago for the Democratic National Convention. It was a busy summer.",
+          "The page reached 46.4K likes on [TikTok](https://www.tiktok.com/@real_citizenkate)."
+        ]
+      }
+    ]
   },
   {
     "slug": "pareto-labs",
     "title": "Pareto Labs",
     "client": null,
     "previewImage": "/previews/pareto-labs.jpg",
-    "fullVideo": { "type": "youtube", "id": "PLACEHOLDER", "start": 0, "end": null },
-    "description": "Placeholder"
+    "fullVideo": null,
+    "description": "Max Flora coordinated production on Pareto Labs’ Bronze Telly Award-winning series Growing Revenue Through the Customer Journey.",
+    "body": [
+      {
+        "type": "lede",
+        "text": "In 2023, Pareto Labs won a Bronze Telly Award in the Online Series: Education & Discovery category."
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "It started in the winter of 2022, when I was in my senior year of college and I began as an intern at Pareto Labs, an educational platform that produced videos for small business owners. I was hired on afterwards as production coordinator, where I managed timelines for a team of over 20 people. We had multiple series of 10+ episodes in post-production at one time. They were dealing with diminishing numbers, their host had dropped out, and most of the crew on set was 19-year-old interns. It was one of my more stressful jobs."
+        ]
+      },
+      {
+        "type": "youtube",
+        "id": "FS5UJYMY3js",
+        "start": 0,
+        "end": null,
+        "title": "Growing Revenue Through the Customer Journey"
+      }
+    ]
   }
 ]
