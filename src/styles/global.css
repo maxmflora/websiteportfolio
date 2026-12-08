@@ -235,30 +235,3 @@ button {
 .is-preview .site-header,
 .is-preview .site-nav,
 .is-preview .skip-link { display: none !important; }
-
-/* ------------------------------------------------------------------
-   Stub pages
-   ------------------------------------------------------------------ */
-.stub {
-  min-height: 100svh;
-  display: grid;
-  grid-template-rows: 1fr auto;
-  padding: var(--header-h) var(--gutter) 24px;
-}
-.stub__body { align-self: center; max-width: 720px; }
-.stub__eyebrow {
-  margin: 0 0 12px;
-  font-size: 12px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.stub__title {
-  margin: 0 0 16px;
-  font-weight: 700;
-  font-size: clamp(40px, 7vw, 88px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-.stub__text { margin: 0; color: var(--text-dim); }
-.stub__text a { color: var(--text); text-underline-offset: 4px; }

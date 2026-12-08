@@ -28,7 +28,7 @@ npx playwright install chromium   # one time per machine, for `npm run previews`
 | List page and project page templates (shared by both sections) | `src/components/WorkList.astro`, `src/components/ProjectPage.astro` |
 | Hover-preview logic for the list | `src/scripts/work-list.ts` |
 | Hover-preview screenshots (generated) | `public/previews/` |
-| Other inner pages (stubs for now) | `src/pages/*.astro` |
+| About page (copy and photos) | `src/pages/about.astro` |
 
 You shouldn't need to touch any component to swap content. Edit `home.json` and the files in `public/media/`.
 
