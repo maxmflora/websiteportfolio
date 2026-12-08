@@ -108,11 +108,10 @@ To regenerate the placeholder media (for example, after deleting it by accident)
 | Block | Example |
 | --- | --- |
 | Opening line, large type | `{ "type": "lede", "text": "…" }` |
-| Paragraphs | `{ "type": "text", "paragraphs": ["…", "…"] }` |
+| Paragraphs (link words with `[text](https://…)`) | `{ "type": "text", "paragraphs": ["…", "[I wrote this TikTok.](https://www.tiktok.com/…)"] }` |
 | Section heading | `{ "type": "heading", "text": "On the Road" }` |
 | Images side by side (put files in `public/media/branded-content/<slug>/`) | `{ "type": "images", "items": [{ "src": "/media/…jpg", "alt": "…", "width": 858, "height": 482 }] }` |
 | YouTube clip (times in seconds) | `{ "type": "youtube", "id": "BBDHvMHeijs", "start": 0, "end": 34, "title": "Episode title" }` |
-| TikTok | `{ "type": "tiktok", "id": "7715133649926098189", "url": "https://www.tiktok.com/@…/video/…" }` |
 | Row of links | `{ "type": "links", "label": "Watch and listen", "items": [{ "label": "Spotify", "href": "https://…" }] }` |
 
 Images: `width` and `height` are the file's real pixel size. Side-by-side images are scaled to the same height. `description` is used for search results and link previews on pages that have a `body`.
