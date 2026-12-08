@@ -2,9 +2,9 @@
 /**
  * About page. Photos live in public/media/about/.
  * Layout, top to bottom: intro (photo left, opening line right), a row of three photos,
- * the first paragraphs, the Mojo Man still, the last paragraphs, then a closing row of photos.
+ * the first paragraphs, the Mojo Man still, the last paragraphs, then the closing photos (two rows).
  * Photos in a row are scaled to the same height. On phones the top row stays one row (to keep
- * its order) and the closing row becomes two columns.
+ * its order) and the closing rows become two columns.
  */
 import Base from '../layouts/Base.astro';
 import home from '../data/home.json';
@@ -22,11 +22,17 @@ const topRow: Photo[] = [
 
 const diner: Photo = { src: m('mojo-man-diner.jpg'), alt: 'A still from Mojo Man: two men talking across a diner table', width: 1200, height: 780 };
 
-const bottomRow: Photo[] = [
-  { src: m('interview-still.jpg'), alt: 'Seated for an interview in front of a wall of framed portraits', width: 1170, height: 606 },
-  { src: m('beach-bonfire.jpg'), alt: 'Friends around a bonfire on the beach at sunset', width: 1200, height: 900 },
-  { src: m('banjo-pig.jpg'), alt: 'Playing banjo for a pig on a farm', width: 554, height: 1200 },
-  { src: m('bluegrass-black-and-white.jpg'), alt: 'Black-and-white photo of a banjo player singing at a microphone between two guitarists', width: 1200, height: 802 },
+// Closing photos, in order, as two rows
+const bottomRows: Photo[][] = [
+  [
+    { src: m('improv-stage.jpg'), alt: 'Two improvisers seated onstage mid-scene in a black-box theater', width: 1028, height: 1200 },
+    { src: m('bluegrass-black-and-white.jpg'), alt: 'Black-and-white photo of a banjo player singing at a microphone between two guitarists', width: 1200, height: 802 },
+    { src: m('banjo-pig.jpg'), alt: 'Playing banjo for a pig on a farm', width: 554, height: 1200 },
+  ],
+  [
+    { src: m('interview-still.jpg'), alt: 'Max looking into the camera, seated in front of a wall of framed portraits', width: 1170, height: 606 },
+    { src: m('beach-bonfire.jpg'), alt: 'Friends around a bonfire on the beach at sunset', width: 1200, height: 900 },
+  ],
 ];
 ---
 <Base
@@ -62,10 +68,14 @@ const bottomRow: Photo[] = [
       <p>And I relax by playing bluegrass with my buddies. We’re hired for gigs at bars and private parties around SoCal.</p>
     </div>
 
-    <div class="about__row">
-      {bottomRow.map((p) => (
-        <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async"
-          style={`flex: ${(p.width / p.height).toFixed(3)} 1 0`} />
+    <div class="about__closing">
+      {bottomRows.map((row) => (
+        <div class="about__row">
+          {row.map((p) => (
+            <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async"
+              style={`flex: ${(p.width / p.height).toFixed(3)} 1 0`} />
+          ))}
+        </div>
       ))}
     </div>
   </main>
@@ -97,6 +107,7 @@ const bottomRow: Photo[] = [
   /* Rows: photos scaled to a shared height, in the order listed */
   .about__row { display: flex; gap: 10px; align-items: flex-start; }
   .about__row img { min-width: 0; }
+  .about__closing { display: grid; gap: 10px; }
 
   .about__single { max-width: 860px; }
 
@@ -115,8 +126,9 @@ const bottomRow: Photo[] = [
     .about__intro { grid-template-columns: 1fr; }
   }
   @media (max-width: 599px) {
-    /* The top row stays one row so its order holds; the closing row becomes two columns */
+    /* The top row stays one row so its order holds; the closing rows become two columns */
     .about__row--keep { gap: 6px; }
+    .about__closing { gap: 0; }
     .about__row:not(.about__row--keep) { display: block; columns: 2; column-gap: 8px; }
     .about__row:not(.about__row--keep) img { flex: none !important; margin-bottom: 8px; break-inside: avoid; }
   }
