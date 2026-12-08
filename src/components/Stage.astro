@@ -1,6 +1,6 @@
 ---
 /**
- * The home-page video stage: an intro line, one featured clip, and a rail of thumbnails (+ optional stills).
+ * The home-page video stage: one featured clip, a rail of thumbnails (+ optional stills), and an intro line below.
  * All content comes from src/data/home.json. Behaviour lives in src/scripts/stage.ts.
  */
 import home from '../data/home.json';
@@ -17,8 +17,6 @@ const [featured, ...rest] = clips;
   data-duration={stage.transitionMs}
   style={`--swap-ms: ${stage.transitionMs}ms`}
 >
-  <p class="stage__intro">{intro}</p>
-
   <div class="feature">
     <div class="feature__frame" data-feature-mount>
       {[featured].map((clip) => (
@@ -86,6 +84,8 @@ const [featured, ...rest] = clips;
       ))}
     </ul>}
   </aside>
+
+  <p class="stage__intro">{intro}</p>
 </section>
 
 <script>
@@ -303,7 +303,7 @@ const [featured, ...rest] = clips;
       min-height: 620px;
       padding: var(--header-h) var(--gutter) var(--page-bottom);
       grid-template-columns: minmax(0, 1fr) var(--rail-w);
-      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
       column-gap: clamp(24px, 3vw, 48px);
       row-gap: 24px;
       align-items: center;
