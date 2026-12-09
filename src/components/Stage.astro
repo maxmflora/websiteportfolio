@@ -16,6 +16,7 @@ const [featured, ...rest] = clips;
   data-auto-advance={String(stage.autoAdvance)}
   data-previews={String(stage.thumbnailPreviews)}
   data-duration={stage.transitionMs}
+  data-fade-out={stage.fadeOutMs ?? 0}
   style={`--swap-ms: ${stage.transitionMs}ms`}
 >
   <div class="feature">

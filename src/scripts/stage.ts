@@ -8,6 +8,8 @@
  * - prefers-reduced-motion: no autoplay on load, posters only, instant swaps.
  * - Auto-advance: when the featured clip ends, the next clip (in home.json order) swaps in and plays,
  *   looping back to the first after the last. Turn off with "autoAdvance": false in src/data/home.json.
+ * - Fade-out: over the last "fadeOutMs" of the featured clip, the picture dims to black and the sound
+ *   fades to silence. 0 turns it off.
  */
 
 const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
@@ -28,6 +30,7 @@ export function initStage(): void {
   const previewsEnabled = stage.dataset.previews === 'true' && !saveData;
   const autoAdvance = stage.dataset.autoAdvance === 'true';
   const duration = Number(stage.dataset.duration) || 650;
+  const fadeOut = (Number(stage.dataset.fadeOut) || 0) / 1000; // seconds
 
   const allClips = Array.from(stage.querySelectorAll<HTMLElement>('.clip'));
   const order = allClips.map((c) => c.dataset.clip!); // data-file order, used by auto-advance
@@ -69,7 +72,11 @@ export function initStage(): void {
         clip.classList.add('is-full-ready');
         preview(clip).pause(); // no need to decode two videos once the real one is up
       });
-      video.addEventListener('play', () => isFeatured(clip) && setPausedUI(false));
+      video.addEventListener('play', () => {
+        if (!isFeatured(clip)) return;
+        setPausedUI(false);
+        startFade(video);
+      });
       video.addEventListener('pause', () => isFeatured(clip) && setPausedUI(true));
       video.addEventListener('ended', () => {
         if (autoAdvance && isFeatured(clip)) advance();
@@ -90,6 +97,41 @@ export function initStage(): void {
         setPausedUI(true);
       }
     });
+  }
+
+  /* ---------------- End-of-clip fade ---------------- */
+
+  // How far through the fade a video is: 1 = full picture and sound, 0 = black and silent.
+  function fadeLevel(video: HTMLVideoElement): number {
+    if (!fadeOut || !Number.isFinite(video.duration)) return 1;
+    const remaining = video.duration - video.currentTime;
+    return Math.min(1, Math.max(0, remaining / fadeOut));
+  }
+
+  function applyFade(video: HTMLVideoElement, level: number): void {
+    video.style.filter = level < 1 ? `brightness(${level})` : '';
+    video.volume = level; // ignored on iPhone, where only the picture fades
+  }
+
+  function resetFade(video: HTMLVideoElement | null): void {
+    if (video) applyFade(video, 1);
+  }
+
+  // Runs every frame while the featured video plays, so the fade is smooth.
+  function startFade(video: HTMLVideoElement): void {
+    if (!fadeOut || video.dataset.fading) return;
+    video.dataset.fading = 'true';
+    const tick = () => {
+      const clip = video.closest<HTMLElement>('.clip');
+      if (video.paused || !clip || !isFeatured(clip)) {
+        delete video.dataset.fading;
+        if (!video.ended) applyFade(video, fadeLevel(video)); // e.g. scrubbed back, then paused
+        return;
+      }
+      applyFade(video, fadeLevel(video));
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   }
 
   /* ---------------- Rail previews ---------------- */
@@ -167,21 +209,32 @@ export function initStage(): void {
 
   function demote(clip: HTMLElement): void {
     clip.classList.remove('is-featured', 'is-full-ready');
-    clip.querySelector<HTMLVideoElement>('.clip__full')?.pause();
+    const video = clip.querySelector<HTMLVideoElement>('.clip__full');
+    video?.pause();
+    resetFade(video);
     clip.querySelector<HTMLButtonElement>('.clip__select')!.hidden = false;
   }
 
   function swap(target: HTMLElement, { moveFocus = true } = {}): void {
     if (busy || isFeatured(target)) return;
     const current = featured();
-    const slot = target.parentElement!;
+
+    // The rail always lists the non-featured clips in home.json order, so work out which clip
+    // belongs in each slot once the target is featured; only clips whose slot changes move.
+    const slots = Array.from(stage!.querySelectorAll<HTMLElement>('.rail__slot'));
+    const railOrder = order
+      .filter((id) => id !== target.dataset.clip)
+      .map((id) => allClips.find((c) => c.dataset.clip === id)!);
+    const movers = railOrder
+      .map((clip, i) => ({ clip, slot: slots[i] }))
+      .filter(({ clip, slot }) => clip.parentElement !== slot);
 
     // FIRST: where things are now
     const fromTarget = target.getBoundingClientRect();
-    const fromCurrent = current.getBoundingClientRect();
+    const fromMovers = movers.map(({ clip }) => clip.getBoundingClientRect());
     // LAST: where they will end up (containers are sized independently of their content)
     const toTarget = mount.getBoundingClientRect();
-    const toCurrent = slot.getBoundingClientRect();
+    const toMovers = movers.map(({ slot }) => slot.getBoundingClientRect());
 
     demote(current);
     promote(target);
@@ -191,8 +244,8 @@ export function initStage(): void {
 
     const land = () => {
       mount.append(target);
-      slot.append(current);
-      for (const el of [target, current]) el.removeAttribute('style');
+      railOrder.forEach((clip, i) => slots[i].append(clip));
+      for (const el of [target, ...movers.map((m) => m.clip)]) el.removeAttribute('style');
       syncPreview(current);
       if (moveFocus) current.querySelector<HTMLButtonElement>('.clip__select')?.focus({ preventScroll: true });
       busy = false;
@@ -226,7 +279,10 @@ export function initStage(): void {
       ).finished;
     };
 
-    Promise.all([fly(target, fromTarget, toTarget), fly(current, fromCurrent, toCurrent)])
+    Promise.all([
+      fly(target, fromTarget, toTarget),
+      ...movers.map(({ clip }, i) => fly(clip, fromMovers[i], toMovers[i])),
+    ])
       .catch(() => {})
       .finally(() => {
         land();

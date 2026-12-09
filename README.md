@@ -63,13 +63,13 @@ The five home-page slugs are:
 
 1. `og-spice-arizona`: OG Spice Guy, Arizona episode, loading chilis (plays first)
 2. `talk-with-turek-comedian`: Talk with Turek, comedian episode
-3. `einstein-suite-aaron-ames`: Einstein Suite, Aaron Ames trailer
+3. `tech-transfer-preview`: Tech Transfer preview
 4. `the-matinee`: The Matinee
-5. `tech-transfer-preview`: Tech Transfer preview
+5. `einstein-suite-aaron-ames`: The Einstein Suite, Aaron Ames trailer
 
 (`einsteins-suite-trailer` is no longer on the home page but is still used by The Einstein Suite project page.)
 
-**Changing order or titles:** reorder or edit the `clips` array in `home.json`. The first clip in the list is the one that autoplays on load. `title` shows under the featured video and on thumbnail hover.
+**Changing order or titles:** reorder or edit the `clips` array in `home.json`. The first clip in the list is the one that autoplays on load; auto-play goes down the list, and the side column always shows the other clips in list order. `title` shows under the featured video and on thumbnail hover.
 
 **Adding a clip:** add a new folder and a new entry in `clips`. The rail fits four thumbnails on a laptop screen (five clips in all, counting the featured one). More than that and it will want a redesign.
 
@@ -80,6 +80,7 @@ Replace `public/media/mojo-man-poster.jpg` and `public/media/banjo.jpg` (keep th
 ## Other settings in `home.json`
 
 - `stage.autoAdvance`: `true` (current setting) makes the featured clip hand off to the next one when it ends, looping back to the first after the last. `false` makes each clip loop until a visitor picks another.
+- `stage.fadeOutMs`: how long the featured clip takes to fade to black (picture and sound) at its end. `2000` = 2 seconds; `0` turns the fade off.
 - `stage.thumbnailPreviews`: `false` shows still posters in the rail instead of looping previews (lighter page).
 - `stage.transitionMs`: speed of the swap animation (default 650).
 - `site.url`: set this to the real domain before launch. Social share links use it.
