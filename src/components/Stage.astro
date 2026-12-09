@@ -22,7 +22,7 @@ const [featured, ...rest] = clips;
   <div class="feature">
     <div class="feature__frame" data-feature-mount>
       {[featured].map((clip) => (
-        <div class="clip is-featured" data-clip={clip.id} data-title={clip.title}
+        <div class="clip is-featured" data-clip={clip.id} data-title={clip.title} data-page={withBase(clip.page)}
              data-full-mp4={withBase(clip.full.mp4)} data-full-webm={withBase(clip.full.webm)}>
           <video class="clip__preview" muted loop playsinline preload="none" poster={withBase(clip.poster)} aria-hidden="true" tabindex="-1">
             <source src={withBase(clip.preview.webm)} type="video/webm" />
@@ -41,7 +41,7 @@ const [featured, ...rest] = clips;
 
     <div class="feature__bar">
       <p class="feature__caption" data-caption aria-live="polite">
-        <span class="feature__title" data-caption-title>{featured.title}</span>
+        <a class="feature__title" data-caption-title href={withBase(featured.page)}>{featured.title}</a>
       </p>
       <div class="feature__controls">
         <button class="ctrl" type="button" data-play data-paused="false" aria-label="Pause video">
@@ -61,7 +61,7 @@ const [featured, ...rest] = clips;
     <ul class="rail__clips" role="list">
       {rest.map((clip) => (
         <li class="rail__slot">
-          <div class="clip" data-clip={clip.id} data-title={clip.title}
+          <div class="clip" data-clip={clip.id} data-title={clip.title} data-page={withBase(clip.page)}
                data-full-mp4={withBase(clip.full.mp4)} data-full-webm={withBase(clip.full.webm)}>
             <video class="clip__preview" muted loop playsinline preload="none" poster={withBase(clip.poster)} aria-hidden="true" tabindex="-1">
               <source src={withBase(clip.preview.webm)} type="video/webm" />
@@ -140,7 +140,15 @@ const [featured, ...rest] = clips;
   .feature__title {
     font-weight: 700;
     font-size: 19px;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s var(--ease);
   }
+  .feature__title:hover,
+  .feature__title:focus-visible { text-decoration-color: currentColor; }
 
   .feature__controls { display: flex; gap: 6px; flex-shrink: 0; }
   .ctrl {

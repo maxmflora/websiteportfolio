@@ -69,7 +69,7 @@ The five home-page slugs are:
 
 (`einsteins-suite-trailer` is no longer on the home page but is still used by The Einstein Suite project page.)
 
-**Changing order or titles:** reorder or edit the `clips` array in `home.json`. The first clip in the list is the one that autoplays on load; auto-play goes down the list, and the side column always shows the other clips in list order. `title` shows under the featured video and on thumbnail hover.
+**Changing order or titles:** reorder or edit the `clips` array in `home.json`. The first clip in the list is the one that autoplays on load; auto-play goes down the list, and the side column always shows the other clips in list order. `title` shows under the featured video and on thumbnail hover. `page` is where that title links (a project page path such as `/branded-content/tech-transfer-caltech`).
 
 **Adding a clip:** add a new folder and a new entry in `clips`. The rail fits four thumbnails on a laptop screen (five clips in all, counting the featured one). More than that and it will want a redesign.
 
