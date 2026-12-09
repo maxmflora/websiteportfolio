@@ -6,8 +6,8 @@
  *   both clips fly in a fixed overlay from where they were to where they're going,
  *   then drop into their new containers.
  * - prefers-reduced-motion: no autoplay on load, posters only, instant swaps.
- * - Auto-advance (featured clip ends → next clip) is wired up but off by default:
- *   set "autoAdvance": true in src/data/home.json.
+ * - Auto-advance: when the featured clip ends, the next clip (in home.json order) swaps in and plays,
+ *   looping back to the first after the last. Turn off with "autoAdvance": false in src/data/home.json.
  */
 
 const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';

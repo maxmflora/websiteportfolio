@@ -14,7 +14,7 @@
   "intro": "Max Flora (he/him) is a content producer and writer based in Los Angeles.",
 
   "stage": {
-    "autoAdvance": false,
+    "autoAdvance": true,
     "thumbnailPreviews": true,
     "transitionMs": 650
   },

@@ -79,7 +79,7 @@ Replace `public/media/mojo-man-poster.jpg` and `public/media/banjo.jpg` (keep th
 
 ## Other settings in `home.json`
 
-- `stage.autoAdvance`: `true` makes the featured clip hand off to the next one when it ends, instead of looping. Off for now.
+- `stage.autoAdvance`: `true` (current setting) makes the featured clip hand off to the next one when it ends, looping back to the first after the last. `false` makes each clip loop until a visitor picks another.
 - `stage.thumbnailPreviews`: `false` shows still posters in the rail instead of looping previews (lighter page).
 - `stage.transitionMs`: speed of the swap animation (default 650).
 - `site.url`: set this to the real domain before launch. Social share links use it.
