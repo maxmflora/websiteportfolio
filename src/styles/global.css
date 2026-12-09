@@ -140,7 +140,7 @@ button {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   text-decoration: none;
   text-shadow: 0 1px 12px rgb(0 0 0 / 0.55);
 }
@@ -150,6 +150,7 @@ button {
   font-size: clamp(20px, 2vw, 24px);
   letter-spacing: -0.01em;
 }
+.wordmark__emoji { font-size: clamp(19px, 1.9vw, 23px); line-height: 1; }
 
 /* ------------------------------------------------------------------
    Nav
