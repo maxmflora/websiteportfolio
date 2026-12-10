@@ -30,7 +30,7 @@ type Block =
   | { type: 'awards'; items: string[] }
   | { type: 'instagram'; id: string; title: string }
   | { type: 'images'; items: { src: string; alt: string; width: number; height: number }[] }
-  | { type: 'youtube'; id: string; start?: number; end?: number | null; title: string }
+  | { type: 'youtube'; id: string; start?: number; end?: number | null; title: string; cover?: string }
   | { type: 'video'; mp4: string; webm?: string; poster?: string; title: string }
   | { type: 'links'; label?: string; stack?: boolean; items: { label: string; href: string }[] };
 
@@ -38,6 +38,7 @@ interface Props { project: Project; prev: Project; next: Project; basePath: stri
 const { project, prev, next, basePath, kind } = Astro.props;
 const body = ((project as { body?: Block[] }).body ?? []) as Block[];
 const hasBody = body.length > 0;
+const hasCovers = body.some((b) => b.type === 'youtube' && b.cover);
 const hasInstagram = body.some((b) => b.type === 'instagram');
 const video = project.fullVideo as Video | null;
 
@@ -163,14 +164,30 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
               return (
                 <figure class="story__video">
                   <div class="story__frame">
-                    <iframe
-                      src={youtubeSrc(block.id, block.start, block.end)}
-                      title={`${block.title} (${clock(block.start)} to ${block.end ? clock(block.end) : 'end'})`}
-                      loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerpolicy="strict-origin-when-cross-origin"
-                      allowfullscreen
-                    ></iframe>
+                    {block.cover ? (
+                      <a
+                        class="cover"
+                        href={`https://www.youtube.com/watch?v=${block.id}&t=${block.start ?? 0}s`}
+                        data-video-cover
+                        data-src={youtubeSrc(block.id, block.start, block.end)}
+                        data-title={block.title}
+                        aria-label={`Play video: ${block.title} (${clock(block.start)} to ${block.end ? clock(block.end) : 'end'})`}
+                      >
+                        <img src={withBase(block.cover)} alt="" width="1600" height="900" />
+                        <span class="cover__play" aria-hidden="true">
+                          <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
+                        </span>
+                      </a>
+                    ) : (
+                      <iframe
+                        src={youtubeSrc(block.id, block.start, block.end)}
+                        title={`${block.title} (${clock(block.start)} to ${block.end ? clock(block.end) : 'end'})`}
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                      ></iframe>
+                    )}
                   </div>
                 </figure>
               );
@@ -218,6 +235,12 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
   </main>
 </Base>
 
+{hasCovers && (
+  <script>
+    import { initVideoCovers } from '../scripts/video-covers';
+    initVideoCovers();
+  </script>
+)}
 {hasInstagram && <script is:inline async src="https://www.instagram.com/embed.js"></script>}
 
 <style>
@@ -377,6 +400,36 @@ const metaDescription = isPlaceholder(project.description) || project.descriptio
   }
   .story__frame iframe,
   .story__frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* The player is added by script, so it doesn't get this component's scoped class. */
+  .story__frame > :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* Our own cover over a YouTube clip */
+  .cover { position: absolute; inset: 0; display: block; }
+  .cover[hidden] { display: none; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .cover__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: clamp(56px, 7vw, 76px);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border: 1px solid rgb(255 255 255 / 0.7);
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.55);
+    transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  .cover__play svg { width: 46%; fill: #fff; }
+  .cover:hover .cover__play,
+  .cover:focus-visible .cover__play { background: rgb(0 0 0 / 0.85); border-color: #fff; }
+  .cover:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .cover.is-loading .cover__play { animation: cover-pulse 1s ease-in-out infinite alternate; }
+  @keyframes cover-pulse { to { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cover.is-loading .cover__play { animation: none; opacity: 0.5; }
+  }
 
   .story__text a,
   .story__links a { color: var(--text); text-underline-offset: 4px; }
