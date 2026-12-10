@@ -5,28 +5,8 @@
     "client": null,
     "previewImage": "/previews/screenwriting.jpg",
     "fullVideo": null,
-    "description": "Horror features and pilots by Max Flora, including The Well, Fox Hounds and Maggot Brain.",
+    "description": "Horror features and pilots by Max Flora, including Fox Hounds, The Well and Maggot Brain.",
     "body": [
-      {
-        "type": "heading",
-        "text": "The Well"
-      },
-      {
-        "type": "label",
-        "text": "Horror, Feature"
-      },
-      {
-        "type": "text",
-        "paragraphs": [
-          "A fugitive on the run hides in a drought-stricken Texas town, desperate for work and water. A hippie cult takes him in, but their “peace and love” masks a darker demand: that he join in their cruelty toward the rest of society’s forgotten."
-        ]
-      },
-      {
-        "type": "awards",
-        "items": [
-          "Quarterfinalist, Emerging Screenwriters Screenplay Competition 2026"
-        ]
-      },
       {
         "type": "heading",
         "text": "Fox Hounds"
@@ -48,6 +28,26 @@
           "Quarterfinalist, ScreenCraft Horror Competition 2025",
           "Quarterfinalist, Outstanding Screenplays TV Pilot Competition 2025",
           "Coverfly Red List, August 2025"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "The Well"
+      },
+      {
+        "type": "label",
+        "text": "Horror, Feature"
+      },
+      {
+        "type": "text",
+        "paragraphs": [
+          "A fugitive on the run hides in a drought-stricken Texas town, desperate for work and water. A hippie cult takes him in, but their “peace and love” masks a darker demand: that he join in their cruelty toward the rest of society’s forgotten."
+        ]
+      },
+      {
+        "type": "awards",
+        "items": [
+          "Quarterfinalist, Emerging Screenwriters Screenplay Competition 2026"
         ]
       },
       {
